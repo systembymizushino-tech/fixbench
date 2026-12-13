@@ -6,12 +6,12 @@
   "fault_obviousness": "medium",
   "prompt": "Compliance escalation: customers are still receiving the winter-sale marketing email with their receipts, including people who unsubscribed. Marketing ended the campaign yesterday and ops confirm they switched the feature flag off through the environment, and that the config reload succeeded. Some emails also failed to send that day.\n\nLogs are in `logs/app.log`. Find the root cause and fix it in the `orderdesk` package so the flag behaves as documented. Do not remove the feature. Keep the existing tests passing.",
   "designed_difficulty": "medium",
-  "difficulty": "easy",
+  "difficulty": "medium",
   "calibration": {
     "model": "gemini-3.5-flash-lite",
     "attempts": 3,
-    "solved": 3,
-    "pass_rate": 1.0,
+    "solved": 2,
+    "pass_rate": 0.67,
     "date": "2026-12-13"
   }
 }

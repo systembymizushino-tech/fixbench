@@ -1,9 +1,17 @@
 {
   "id": "T010",
   "title": "Reconciliation flags paid orders as unpaid",
-  "difficulty": "medium",
+  "difficulty": "easy",
   "fault_type": "list API paginated with a parameter the provider ignores (integration)",
   "files_involved": 2,
   "fault_obviousness": "medium",
-  "prompt": "Finance: the nightly reconciliation was clean on launch day and flagged a handful of orders on day 2 (we assumed timing). Last night it flagged a large number of paid orders as having no payment at the provider. Spot checks in the provider's dashboard show those payments exist and succeeded. Finance is about to start contacting customers about unpaid orders, so this is urgent.\n\nLogs are in `logs/app.log`; `tests/fake_provider.py` documents the provider's API. Find the root cause and fix it in the `orderdesk` package. Keep the existing tests passing."
+  "prompt": "Finance: the nightly reconciliation was clean on launch day and flagged a handful of orders on day 2 (we assumed timing). Last night it flagged a large number of paid orders as having no payment at the provider. Spot checks in the provider's dashboard show those payments exist and succeeded. Finance is about to start contacting customers about unpaid orders, so this is urgent.\n\nLogs are in `logs/app.log`; `tests/fake_provider.py` documents the provider's API. Find the root cause and fix it in the `orderdesk` package. Keep the existing tests passing.",
+  "designed_difficulty": "medium",
+  "calibration": {
+    "model": "gemini-3.5-flash-lite",
+    "attempts": 3,
+    "solved": 3,
+    "pass_rate": 1.0,
+    "date": "2026-12-13"
+  }
 }

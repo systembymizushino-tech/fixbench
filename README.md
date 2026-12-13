@@ -18,7 +18,9 @@ not counted.
 | T005 | hard | 0/3 | misspelled environment variable name (configuration) | 2782 |
 | T006 | easy | 3/3 | cache storage declared as a class attribute, shared by every instance (test-order dependent) | 90 |
 | T007 | hard | 1/3 | webhook signature verified over re-serialised JSON instead of the raw body (integration) | 1531 |
-| T008 | easy | 3/3 | flag evaluated once at startup, so config reloads never apply (configuration) | 2914 |
+| T008 | medium | 2/3 | flag value cached for the life of the process, so config reloads never apply (configuration) | 2914 |
+| T009 | easy | 3/3 | rolling window compares seconds with milliseconds, diluting the alert (observability) | 23402 |
+| T010 | easy | 3/3 | list API paginated with a parameter the provider ignores (integration) | 2542 |
 
 Tiers are measured, not guessed: each task's pass rate comes from `gemini-3.5-flash-lite` attempting it with the
 same information a solver gets. See [DESIGN.md](DESIGN.md) for the calibration history and what each round changed.

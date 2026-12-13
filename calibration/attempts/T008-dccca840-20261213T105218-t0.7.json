@@ -1,0 +1,9 @@
+{
+  "files": [
+    {
+      "path": "orderdesk/flags.py",
+      "content": "\"\"\"Feature flags from the environment: ORDERDESK_FLAG_<NAME>.\n\nAccepted values (case-insensitive): on/true/yes/1 and off/false/no/0.\nAnything else is a configuration mistake: it is logged and the flag's default is used.\n\"\"\"\nimport os\n\nfrom .logutil import get_logger\n\nlog = get_logger(\"flags\")\n\nTRUE = {\"1\", \"true\", \"yes\", \"on\"}\nFALSE = {\"0\", \"false\", \"no\", \"off\"}\n\nDEFAULTS = {\n    \"marketing_emails\": False,\n}\n\n\ndef is_enabled(name, env=None):\n    if env is None:\n        return _from_process_env(name)\n    return _parse(name, env.get(f\"ORDERDESK_FLAG_{name.upper()}\"))\n\n\ndef _from_process_env(name):\n    # Flags are checked on every email send; check current process environment dynamically.\n    return _parse(name, os.environ.get(f\"ORDERDESK_FLAG_{name.upper()}\"))\n\n\ndef _parse(name, raw):\n    if raw is None:\n        return DEFAULTS.get(name, False)\n    value = raw.strip().lower()\n    if value in TRUE:\n        return True\n    if value in FALSE:\n        return False\n    log.warning(\"invalid value for flag %s: %r; using default\", name, raw)\n    return DEFAULTS.get(name, False)\n"
+    }
+  ],
+  "explanation": "Root cause: The `_from_process_env` function in `orderdesk/flags.py` was decorated with `@lru_cache(maxsize=None)`, which cached the feature flag value upon its first evaluation (when the campaign started and it was enabled). When ops updated the environment variable to switch off the campaign and the config reload succeeded, subsequent checks continued to return the cached True value from the initial parse, causing marketing emails to keep going out. Fix: Removed the `@lru_cache` decorator from `_from_process_env` so that flag lookups evaluate the current process environment dynamically every time."
+}

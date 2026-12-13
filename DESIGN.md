@@ -19,7 +19,9 @@ problems, not counted as task failures.
 | T005 | Configuration (environment variable name) | medium | 0/3 | hard |
 | T006 | CI (test-order dependent failure) | medium | 3/3 | easy |
 | T007 | Integration (webhook signatures) | hard | 1/3 | hard |
-| T008 | Configuration (flag read once at startup) | medium | 3/3 | easy |
+| T008 | Configuration (flag cached for the process lifetime) | medium | 2/3 | medium |
+| T009 | Observability (alert window units) | medium | 3/3 | easy |
+| T010 | Integration (pagination parameter) | medium | 3/3 | easy |
 
 ## Calibration history
 
@@ -37,6 +39,13 @@ outage alert, payment retry warnings) did not distract the model, because it rea
 - T006: the cache dict is a class attribute instead of an instance attribute. Still 3/3.
 - T008: the flag parser is correct but the notifier reads the flag once at startup. Still 3/3.
 
+**Round 4 (T008 redesigned, T009 and T010 added).**
+- T008: the parser and notifier are correct; an `lru_cache` added "for performance" freezes process-level flag
+  lookups, while the injected-env path that tests use is not cached. 2/3: the medium tier the set was missing.
+- T009 (observability): the alert never pages during an outage because the rolling window compares seconds with
+  milliseconds. 3/3.
+- T010 (integration): reconciliation paginates with `after` instead of the provider's `starting_after`. 3/3.
+
 ## What the calibration showed
 
 - **Code shape matters more than log noise.** Faults that look wrong next to similar correct code (a call with a
@@ -46,10 +55,12 @@ outage alert, payment retry warnings) did not distract the model, because it rea
 - **Right diagnosis, wrong fix.** In T002 the model explained the stock leak correctly every time, then "fixed" the
   ticket by adding the expired coupon to the config. In T005 it named the misspelled variable correctly, then returned
   the file with the typo still in it. Hidden tests catch both; a reviewer reading only the explanation would not.
+- **Right fix plus an unrequested change.** In T008's failed attempt the model removed the cache correctly, then
+  also rewrote `notifications.py` and broke behaviour the hidden tests check.
 - **Rubric wrong-fix lists predicted real failures.** The T002 failure matches a symptom-only fix the rubric lists.
 
 ## Next round
 
-Make T004, T006 and T008 hard without making them unfair: spread the fault over two files so that each piece looks
+Current spread: 5 easy, 1 medium, 4 hard. Make T004, T006, T009 or T010 medium or hard without making them unfair: spread the fault over two files so that each piece looks
 reasonable on its own, and require a fix whose second half is only implied by the ticket (for example, backfilling
 data already damaged). Re-calibrate with a second model to check that the tiers are not specific to one model.
