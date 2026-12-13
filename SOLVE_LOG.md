@@ -22,7 +22,7 @@ python -m harness score T001 --workspace work/T001
 | T006 | | | | | | |
 | T007 | | | | | | |
 | T008 | | | | | | |
-| T009 | | | | | | |
+| T009 | 2026-12-13 | 15 min | 0 | Unit mismatch in the rolling window in `metrics.py`: elapsed time in seconds was compared with `window_seconds * 1000`, so the 60-second window kept 60,000 seconds of events. The giveaway was `events_in_window` climbing to 2,317 in the log. Old successful payments diluted the failure rate to about 5-6% during the outage, below the 25% threshold, so on-call was never paged. | 5/5 hidden, 23/23 visible: resolved | Fix: compare against `window_seconds` directly; alert threshold and minimum event count unchanged. No regression test added. |
 | T010 | | | | | | |
 
 A task counts as solved for the CV line "Solved each task myself (N of 10)" when the hidden tests pass and the
