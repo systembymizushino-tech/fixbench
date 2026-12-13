@@ -50,8 +50,13 @@ def test_checkout_cancels_order_when_declined(service, inventory):
     assert service.store.all() == []
 
 
-def test_settings_env_overrides_file(tmp_path):
+def test_settings_from_file(tmp_path):
     cfg = tmp_path / "config.json"
     cfg.write_text('{"payments": {"url": "http://file", "timeout": 5, "max_retries": 1}}')
-    s = load_payment_settings(str(cfg), env={"ORDERDESK_PAYMENTS_URL": "http://env"})
-    assert (s.url, s.timeout, s.max_retries) == ("http://env", 5.0, 1)
+    s = load_payment_settings(str(cfg), env={})
+    assert (s.url, s.timeout, s.max_retries) == ("http://file", 5.0, 1)
+
+
+def test_settings_from_env():
+    s = load_payment_settings(None, env={"ORDERDESK_PAYMENTS_URL": "http://env", "ORDERDESK_PAYMENTS_TIMEOUT": "7"})
+    assert (s.url, s.timeout) == ("http://env", 7.0)

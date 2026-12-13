@@ -57,3 +57,22 @@ def background_traffic(svc, clock, n, seed, skus=None, customers=200):
         except (OutOfStock, PricingError):
             pass
     return placed
+
+
+def flaky_mail(rng, failure_rate=0.08):
+    """Email transport for scenarios: the SMTP relay times out now and then (log noise, unrelated to the faults)."""
+    def send(to, subject, body):
+        if rng.random() < failure_rate:
+            raise OSError("smtp relay timeout after 10s")
+    return send
+
+
+def cart_views(quotes, clock, rng, n, log):
+    """Cart-page quote traffic: cheap, cached, and noisy in the logs."""
+    skus = ["SKU-USB-C", "SKU-MOUSE", "SKU-HUB", "SKU-STAND", "SKU-KB"]
+    for _ in range(n):
+        clock.tick(0.05, 0.5)
+        lines = [OrderLine(s, rng.randint(1, 12)) for s in rng.sample(skus, rng.randint(1, 3))]
+        q = quotes.quote(lines)
+        log.debug("cart quote lines=%d subtotal=%s cache_hits=%d cache_misses=%d",
+                  len(lines), q["subtotal"], quotes.cache.hits, quotes.cache.misses)

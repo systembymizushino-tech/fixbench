@@ -1,7 +1,8 @@
 """In-process fake of the payment provider, for tests and scenarios.
 
 Behaves like the real API: charges are idempotent per Idempotency-Key. A script of
-actions lets a test make individual requests fail:
+actions lets a test make individual requests fail (`default` may also be a function
+returning the action, to simulate an outage window):
 
     "ok"               process and respond 200
     "503" / "429"      respond with that status, nothing processed
@@ -16,7 +17,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 
 class FakeProvider:
-    def __init__(self, script=None, default="ok"):
+    def __init__(self, script=None, default="ok", id_prefix="ch_"):
         self.script = list(script or [])
         self.default = default
         self.charges = {}          # idempotency key -> charge record
@@ -33,13 +34,16 @@ class FakeProvider:
                 body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
                 key = self.headers.get("Idempotency-Key", "")
                 with provider._lock:
-                    action = provider.script.pop(0) if provider.script else provider.default
+                    if provider.script:
+                        action = provider.script.pop(0)
+                    else:
+                        action = provider.default() if callable(provider.default) else provider.default
                     provider.requests.append((key, body.get("reference"), action))
                     if action in ("503", "429", "402"):
                         code, payload = int(action), {"error": action}
                     else:
                         if key not in provider.charges:
-                            provider.charges[key] = {"id": f"ch_{next(provider._ids)}",
+                            provider.charges[key] = {"id": f"{id_prefix}{next(provider._ids)}",
                                                      "amount": body["amount"],
                                                      "reference": body.get("reference")}
                         code, payload = 200, {"id": provider.charges[key]["id"], "status": "succeeded"}
