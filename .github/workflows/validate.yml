@@ -1,0 +1,22 @@
+name: validate-tasks
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Visible tests on clean service
+        run: cd service && python -m pytest -q
+      - name: Validate every task
+        run: python -m harness validate
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t fixbench .
+      - name: Validate every task inside the container
+        run: docker run --rm fixbench validate
