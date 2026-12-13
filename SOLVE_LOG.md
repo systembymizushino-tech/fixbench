@@ -14,7 +14,7 @@ python -m harness score T001 --workspace work/T001
 
 | Task | Date | Time taken | Hints used (0-3) | Root cause I found (one sentence) | Hidden tests | Notes |
 |---|---|---|---|---|---|---|
-| T001 | 2026-12-13 | 5-10 min | 0 | The bulk-discount condition used `>` instead of `>=`, so orders of exactly 10 units were excluded although the policy says "10 or more". | 5/5 hidden, 23/23 visible: resolved | Fix: `qty > config.BULK_THRESHOLD` to `>=`. No regression test added. |
+| T001 | 2026-12-13 | 5-10 min | 0 | Incorrect comparison operator in the bulk-discount condition: the code used `>` (more than 10) instead of `>=` (10 or more), so customers ordering exactly 10 cables were excluded from the 5% bulk discount, although the policy says "10 or more". | 5/5 hidden, 23/23 visible: resolved | Fix: changed `qty > config.BULK_THRESHOLD` to `qty >= config.BULK_THRESHOLD`, correcting the boundary condition without changing the discount rate or pricing logic. No regression test added. |
 | T002 | | | | | | |
 | T003 | | | | | | |
 | T004 | 2026-12-13 | 10 min | 0 | The recovery job built a new idempotency key for every retry by appending the run number, so the provider treated each retry as a new payment and charged again. | 6/6 hidden, 23/23 visible: resolved | Fix: the recovery job uses the same order-specific key (`order-{id}`) on every retry. No regression test added. |
