@@ -49,3 +49,19 @@ def test_notifier_never_raises():
         raise OSError("smtp timeout")
     n = EmailNotifier(broken)
     assert n.send("a@b", "s", "b") is False and n.failed == 1
+
+
+def test_flags_on_and_default():
+    from orderdesk.flags import is_enabled
+    assert is_enabled("marketing_emails", env={"ORDERDESK_FLAG_MARKETING_EMAILS": "true"}) is True
+    assert is_enabled("marketing_emails", env={}) is False
+
+
+def test_webhook_signature_roundtrip(tmp_path):
+    import json
+    from orderdesk.webhooks import WebhookHandler, sign
+    from orderdesk.storage import OrderStore
+    h = WebhookHandler("whsec", OrderStore(str(tmp_path / "o.json")), clock=lambda: 1000)
+    body = json.dumps({"id": "evt_1", "type": "charge.dispute", "data": {}}).encode()
+    assert h.handle(body, {"Provider-Timestamp": "1000", "Provider-Signature": sign("whsec", "1000", body)}) == 200
+    assert h.handle(body, {"Provider-Timestamp": "1000", "Provider-Signature": "0" * 64}) == 401
