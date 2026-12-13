@@ -1,10 +1,29 @@
 # Solve log
 
-Record of solving each task blind (from TASK.md and logs only, before reading `rubric.md`,
-`hidden_tests/` or the clean service file). Fill this in yourself.
+Record of solving each task myself, from TASK.md and the logs only, before reading `rubric.md`, `hidden_tests/`,
+the clean service file or the study guide's solution for that task. Hints from the study guide are allowed but must
+be recorded in the Hints column, so the count on the CV stays honest.
 
-| Task | Date | Time taken | Root cause I found | Hidden tests | Notes |
-|---|---|---|---|---|---|
-| T001 | | | | | |
-| T002 | | | | | |
-| T003 | | | | | |
+How to attempt a task:
+
+```
+python -m harness build T001 --out work/T001
+# read work/T001/TASK.md and logs/app.log, find the bug, edit work/T001/orderdesk/...
+python -m harness score T001 --workspace work/T001
+```
+
+| Task | Date | Time taken | Hints used (0-3) | Root cause I found (one sentence) | Hidden tests | Notes |
+|---|---|---|---|---|---|---|
+| T001 | | | | | | |
+| T002 | | | | | | |
+| T003 | | | | | | |
+| T004 | | | | | | |
+| T005 | | | | | | |
+| T006 | | | | | | |
+| T007 | | | | | | |
+| T008 | | | | | | |
+| T009 | | | | | | |
+| T010 | | | | | | |
+
+A task counts as solved for the CV line "Solved each task myself (N of 10)" when the hidden tests pass and the
+solution page of the study guide was not read first.
