@@ -43,3 +43,10 @@ def test_reads_process_environment_by_default(monkeypatch):
 @pytest.mark.parametrize("raw,expected", [("off", False), ("ON", True), (" no", False), ("bogus", False)])
 def test_flag_parsing_unchanged(raw, expected):
     assert is_enabled("marketing_emails", env={V: raw}) is expected
+
+
+def test_process_environment_change_is_seen(monkeypatch):
+    monkeypatch.setenv(V, "on")
+    assert is_enabled("marketing_emails") is True
+    monkeypatch.setenv(V, "off")
+    assert is_enabled("marketing_emails") is False

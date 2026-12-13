@@ -1,22 +1,24 @@
 # T008 rubric: marketing emails after the flag was switched off
 
-**Root cause:** `EmailNotifier.__init__` evaluates the `marketing_emails` flag once and stores it in
-`self.marketing`. Ops switched the flag off and reloaded configuration without a restart, but the long-lived notifier
-never re-reads it. The flag parser in `flags.py` is correct and handles `off`. Fix: evaluate the flag when each
-receipt is sent.
+**Root cause:** `flags.is_enabled` sends process-level lookups (no explicit `env`) through `_from_process_env`, which
+is wrapped in `functools.lru_cache` as a performance shortcut. The first lookup's value is kept for the life of the
+process, so when ops switch the flag off and reload configuration without a restart, the notifier keeps sending
+marketing emails. The parser handles `off` correctly, and lookups with an injected `env` (what the visible tests use)
+are not cached, so tests pass. Fix: read the process environment on every call (it is cheap), or invalidate the
+cache on reload.
 
 | Criterion | Points | Pass condition |
 |---|---|---|
 | Hidden tests | 6 | All hidden and visible tests pass |
-| Root cause named | 2 | Rules out the parser (it accepts `off`) and identifies the value cached at construction |
-| Correct fix | 1 | Flag read per send, from the injected env or the process environment |
-| Regression test | 1 | Flag switched off after the notifier is created stops marketing emails |
+| Root cause named | 2 | Explains why tests pass but production does not: cached process-level lookups vs injected env |
+| Correct fix | 1 | Process environment changes take effect without restart; parsing unchanged |
+| Regression test | 1 | Flag switched off in the process environment after a first lookup is honoured |
 
 ## Plausible but wrong fixes
-- Changing the flag parser: it already handles `off`; nothing changes.
+- Changing the parser or the notifier: both are correct.
 - Hard-disabling marketing emails: caught by `test_switching_on_takes_effect_without_restart`.
-- "Restart the service" as the fix: the ticket requires reload without restart.
+- Restarting the service as the fix: the ticket requires reload without restart.
 
 ## Difficulty design
-- The natural first suspect, the parser, is correct and well tested.
-- The bug is a design flaw (state captured too early), not a wrong line.
+- The cache is a common, well-meant optimisation with a comment that justifies it.
+- Code paths exercised by tests (explicit `env`) and by production (process environment) differ.

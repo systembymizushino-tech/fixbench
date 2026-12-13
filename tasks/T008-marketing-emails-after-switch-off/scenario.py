@@ -24,8 +24,8 @@ svc, inv, clock, app = make_shop(log_path, store_path,
 ops = get_logger("ops")
 rng = random.Random(81)
 quotes = QuoteService(CATALOG)
-env = {"ORDERDESK_FLAG_MARKETING_EMAILS": "on"}
-mail = EmailNotifier(flaky_mail(random.Random(8), 0.06), env=env)
+os.environ["ORDERDESK_FLAG_MARKETING_EMAILS"] = "on"
+mail = EmailNotifier(flaky_mail(random.Random(8), 0.06))
 skus = ["SKU-USB-C", "SKU-MOUSE", "SKU-HUB", "SKU-STAND", "SKU-KB"]
 
 with FakeProvider() as p:
@@ -46,7 +46,7 @@ with FakeProvider() as p:
 
     ops.info("config: ORDERDESK_FLAG_MARKETING_EMAILS=on (winter-sale campaign start)")
     traffic(90)
-    env["ORDERDESK_FLAG_MARKETING_EMAILS"] = "off"
+    os.environ["ORDERDESK_FLAG_MARKETING_EMAILS"] = "off"
     ops.info("config change by ops: ORDERDESK_FLAG_MARKETING_EMAILS=off (campaign ended; unsubscribe compliance)")
     ops.info("config reloaded without restart")
     traffic(150)
