@@ -23,7 +23,7 @@ python -m harness score T001 --workspace work/T001
 | T007 | | | | | | |
 | T008 | | | | | | |
 | T009 | 2026-12-13 | 15 min | 0 | Unit mismatch in the rolling window in `metrics.py`: elapsed time in seconds was compared with `window_seconds * 1000`, so the 60-second window kept 60,000 seconds of events. The giveaway was `events_in_window` climbing to 2,317 in the log. Old successful payments diluted the failure rate to about 5-6% during the outage, below the 25% threshold, so on-call was never paged. | 5/5 hidden, 23/23 visible: resolved | Fix: compare against `window_seconds` directly; alert threshold and minimum event count unchanged. No regression test added. |
-| T010 | | | | | | |
+| T010 | 2026-12-13 | 15-20 min | 0 | Wrong pagination parameter: the code sent `after` instead of the documented `starting_after`. Invisible on day 1 (58 charges fit in one page of 100). From day 2 the provider silently ignored the unknown parameter and returned the first page again; the `seen` set found only duplicates and stopped, so only the first 100 charges were reconciled and later paid orders were flagged as unpaid. | 9/9 hidden, 23/23 visible: resolved | Fix: use `starting_after` with the last charge id of the previous page. Lesson: a successful HTTP response does not prove the request was understood; test pagination with more than one page. No regression test added. |
 
 A task counts as solved for the CV line "Solved each task myself (N of 10)" when the hidden tests pass and the
 solution page of the study guide was not read first.
