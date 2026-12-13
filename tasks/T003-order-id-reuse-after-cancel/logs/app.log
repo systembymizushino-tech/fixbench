@@ -495,409 +495,652 @@
 2026-12-01 00:02:30.633 DEBUG   orderdesk.pricing: priced subtotal=4696.00 discount=0.00 tax=845.28 total=5541.28
 2026-12-01 00:02:30.633 DEBUG   orderdesk.storage: saved order_id=91
 2026-12-01 00:02:30.633 INFO    orderdesk.orders: order placed order_id=91 customer=C-1005 total=5541.28
-2026-12-01 00:02:31.143 DEBUG   orderdesk.inventory: released sku=SKU-HUB qty=4 available=729
-2026-12-01 00:02:31.143 DEBUG   orderdesk.inventory: released sku=SKU-STAND qty=4 available=731
-2026-12-01 00:02:31.143 INFO    orderdesk.orders: order cancelled order_id=12 customer=C-1054
-2026-12-01 00:02:31.319 DEBUG   orderdesk.inventory: released sku=SKU-STAND qty=3 available=734
-2026-12-01 00:02:31.319 DEBUG   orderdesk.inventory: released sku=SKU-MOUSE qty=4 available=722
-2026-12-01 00:02:31.319 INFO    orderdesk.orders: order cancelled order_id=47 customer=C-1170
-2026-12-01 00:02:31.319 INFO    orderdesk.app: service restart: reloading order store
-2026-12-01 00:02:33.929 INFO    orderdesk.orders: placing order customer=C-1166 lines=[('SKU-MOUSE', 3)] coupon=WELCOME10
-2026-12-01 00:02:33.929 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=3 available=719
-2026-12-01 00:02:33.929 DEBUG   orderdesk.pricing: priced subtotal=2397.00 discount=239.70 tax=388.31 total=2545.61
-2026-12-01 00:02:33.929 DEBUG   orderdesk.storage: saved order_id=90
-2026-12-01 00:02:33.929 INFO    orderdesk.orders: order placed order_id=90 customer=C-1166 total=2545.61
-2026-12-01 00:02:34.904 INFO    orderdesk.orders: placing order customer=C-1072 lines=[('SKU-HUB', 4)] coupon=WELCOME10
-2026-12-01 00:02:34.904 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=4 available=725
-2026-12-01 00:02:34.904 DEBUG   orderdesk.pricing: priced subtotal=5196.00 discount=519.60 tax=841.75 total=5518.15
-2026-12-01 00:02:34.904 DEBUG   orderdesk.storage: saved order_id=91
-2026-12-01 00:02:34.904 INFO    orderdesk.orders: order placed order_id=91 customer=C-1072 total=5518.15
-2026-12-01 00:02:37.782 INFO    orderdesk.orders: placing order customer=C-1132 lines=[('SKU-HUB', 4)] coupon=None
-2026-12-01 00:02:37.782 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=4 available=721
-2026-12-01 00:02:37.782 DEBUG   orderdesk.pricing: priced subtotal=5196.00 discount=0.00 tax=935.28 total=6131.28
-2026-12-01 00:02:37.782 DEBUG   orderdesk.storage: saved order_id=92
-2026-12-01 00:02:37.782 INFO    orderdesk.orders: order placed order_id=92 customer=C-1132 total=6131.28
-2026-12-01 00:02:40.478 INFO    orderdesk.orders: placing order customer=C-1142 lines=[('SKU-USB-C', 4), ('SKU-HUB', 3)] coupon=None
-2026-12-01 00:02:40.478 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=4 available=1901
-2026-12-01 00:02:40.478 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=3 available=718
-2026-12-01 00:02:40.478 DEBUG   orderdesk.pricing: priced subtotal=4893.00 discount=0.00 tax=880.74 total=5773.74
-2026-12-01 00:02:40.478 DEBUG   orderdesk.storage: saved order_id=93
-2026-12-01 00:02:40.478 INFO    orderdesk.orders: order placed order_id=93 customer=C-1142 total=5773.74
-2026-12-01 00:02:41.642 INFO    orderdesk.orders: placing order customer=C-1072 lines=[('SKU-USB-C', 1)] coupon=None
-2026-12-01 00:02:41.642 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=1 available=1900
-2026-12-01 00:02:41.642 DEBUG   orderdesk.pricing: priced subtotal=249.00 discount=0.00 tax=44.82 total=293.82
-2026-12-01 00:02:41.642 DEBUG   orderdesk.storage: saved order_id=94
-2026-12-01 00:02:41.642 INFO    orderdesk.orders: order placed order_id=94 customer=C-1072 total=293.82
-2026-12-01 00:02:43.050 INFO    orderdesk.orders: placing order customer=C-1167 lines=[('SKU-USB-C', 3)] coupon=None
-2026-12-01 00:02:43.050 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=3 available=1897
-2026-12-01 00:02:43.050 DEBUG   orderdesk.pricing: priced subtotal=747.00 discount=0.00 tax=134.46 total=881.46
-2026-12-01 00:02:43.050 DEBUG   orderdesk.storage: saved order_id=95
-2026-12-01 00:02:43.050 INFO    orderdesk.orders: order placed order_id=95 customer=C-1167 total=881.46
-2026-12-01 00:02:44.634 INFO    orderdesk.orders: placing order customer=C-1090 lines=[('SKU-MOUSE', 3), ('SKU-HUB', 3)] coupon=None
-2026-12-01 00:02:44.634 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=3 available=716
-2026-12-01 00:02:44.634 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=3 available=715
-2026-12-01 00:02:44.634 DEBUG   orderdesk.pricing: priced subtotal=6294.00 discount=0.00 tax=1132.92 total=7426.92
-2026-12-01 00:02:44.634 DEBUG   orderdesk.storage: saved order_id=96
-2026-12-01 00:02:44.634 INFO    orderdesk.orders: order placed order_id=96 customer=C-1090 total=7426.92
-2026-12-01 00:02:46.584 INFO    orderdesk.orders: placing order customer=C-1093 lines=[('SKU-STAND', 2), ('SKU-MOUSE', 1)] coupon=None
-2026-12-01 00:02:46.584 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=2 available=732
-2026-12-01 00:02:46.584 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=1 available=715
-2026-12-01 00:02:46.584 DEBUG   orderdesk.pricing: priced subtotal=4597.00 discount=0.00 tax=827.46 total=5424.46
-2026-12-01 00:02:46.584 DEBUG   orderdesk.storage: saved order_id=97
-2026-12-01 00:02:46.584 INFO    orderdesk.orders: order placed order_id=97 customer=C-1093 total=5424.46
-2026-12-01 00:02:48.391 INFO    orderdesk.orders: placing order customer=C-1030 lines=[('SKU-USB-C', 2)] coupon=None
-2026-12-01 00:02:48.391 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=2 available=1895
-2026-12-01 00:02:48.391 DEBUG   orderdesk.pricing: priced subtotal=498.00 discount=0.00 tax=89.64 total=587.64
-2026-12-01 00:02:48.391 DEBUG   orderdesk.storage: saved order_id=98
-2026-12-01 00:02:48.391 INFO    orderdesk.orders: order placed order_id=98 customer=C-1030 total=587.64
-2026-12-01 00:02:50.091 INFO    orderdesk.orders: placing order customer=C-1051 lines=[('SKU-USB-C', 4), ('SKU-STAND', 3)] coupon=None
-2026-12-01 00:02:50.091 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=4 available=1891
-2026-12-01 00:02:50.091 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=3 available=729
-2026-12-01 00:02:50.091 DEBUG   orderdesk.pricing: priced subtotal=6693.00 discount=0.00 tax=1204.74 total=7897.74
-2026-12-01 00:02:50.091 DEBUG   orderdesk.storage: saved order_id=99
-2026-12-01 00:02:50.091 INFO    orderdesk.orders: order placed order_id=99 customer=C-1051 total=7897.74
-2026-12-01 00:02:51.970 INFO    orderdesk.orders: placing order customer=C-1121 lines=[('SKU-STAND', 4)] coupon=FEST20
-2026-12-01 00:02:51.970 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=4 available=725
-2026-12-01 00:02:51.970 DEBUG   orderdesk.pricing: priced subtotal=7596.00 discount=1519.20 tax=1093.82 total=7170.62
-2026-12-01 00:02:51.970 DEBUG   orderdesk.storage: saved order_id=100
-2026-12-01 00:02:51.970 INFO    orderdesk.orders: order placed order_id=100 customer=C-1121 total=7170.62
-2026-12-01 00:02:54.795 INFO    orderdesk.orders: placing order customer=C-1123 lines=[('SKU-STAND', 4), ('SKU-MOUSE', 1)] coupon=None
-2026-12-01 00:02:54.795 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=4 available=721
-2026-12-01 00:02:54.795 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=1 available=714
-2026-12-01 00:02:54.795 DEBUG   orderdesk.pricing: priced subtotal=8395.00 discount=0.00 tax=1511.10 total=9906.10
-2026-12-01 00:02:54.795 DEBUG   orderdesk.storage: saved order_id=101
-2026-12-01 00:02:54.795 INFO    orderdesk.orders: order placed order_id=101 customer=C-1123 total=9906.10
-2026-12-01 00:02:56.341 INFO    orderdesk.orders: placing order customer=C-1138 lines=[('SKU-STAND', 1), ('SKU-MOUSE', 2)] coupon=None
-2026-12-01 00:02:56.341 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=1 available=720
-2026-12-01 00:02:56.341 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=2 available=712
-2026-12-01 00:02:56.341 DEBUG   orderdesk.pricing: priced subtotal=3497.00 discount=0.00 tax=629.46 total=4126.46
-2026-12-01 00:02:56.341 DEBUG   orderdesk.storage: saved order_id=102
-2026-12-01 00:02:56.341 INFO    orderdesk.orders: order placed order_id=102 customer=C-1138 total=4126.46
-2026-12-01 00:02:57.663 INFO    orderdesk.orders: placing order customer=C-1123 lines=[('SKU-HUB', 2), ('SKU-STAND', 4)] coupon=FEST20
-2026-12-01 00:02:57.663 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=2 available=713
-2026-12-01 00:02:57.663 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=4 available=716
-2026-12-01 00:02:57.663 DEBUG   orderdesk.pricing: priced subtotal=10194.00 discount=2038.80 tax=1467.94 total=9623.14
-2026-12-01 00:02:57.663 DEBUG   orderdesk.storage: saved order_id=103
-2026-12-01 00:02:57.663 INFO    orderdesk.orders: order placed order_id=103 customer=C-1123 total=9623.14
-2026-12-01 00:02:59.838 INFO    orderdesk.orders: placing order customer=C-1071 lines=[('SKU-USB-C', 3)] coupon=WELCOME10
-2026-12-01 00:02:59.838 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=3 available=1888
-2026-12-01 00:02:59.838 DEBUG   orderdesk.pricing: priced subtotal=747.00 discount=74.70 tax=121.01 total=793.31
-2026-12-01 00:02:59.838 DEBUG   orderdesk.storage: saved order_id=104
-2026-12-01 00:02:59.838 INFO    orderdesk.orders: order placed order_id=104 customer=C-1071 total=793.31
-2026-12-01 00:03:00.589 INFO    orderdesk.orders: placing order customer=C-1005 lines=[('SKU-STAND', 4), ('SKU-MOUSE', 4)] coupon=WELCOME10
-2026-12-01 00:03:00.589 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=4 available=712
-2026-12-01 00:03:00.589 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=4 available=708
-2026-12-01 00:03:00.589 DEBUG   orderdesk.pricing: priced subtotal=10792.00 discount=1079.20 tax=1748.30 total=11461.10
-2026-12-01 00:03:00.589 DEBUG   orderdesk.storage: saved order_id=105
-2026-12-01 00:03:00.589 INFO    orderdesk.orders: order placed order_id=105 customer=C-1005 total=11461.10
-2026-12-01 00:03:01.527 INFO    orderdesk.orders: placing order customer=C-1182 lines=[('SKU-HUB', 2), ('SKU-MOUSE', 1)] coupon=None
-2026-12-01 00:03:01.527 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=2 available=711
-2026-12-01 00:03:01.527 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=1 available=707
-2026-12-01 00:03:01.527 DEBUG   orderdesk.pricing: priced subtotal=3397.00 discount=0.00 tax=611.46 total=4008.46
-2026-12-01 00:03:01.527 DEBUG   orderdesk.storage: saved order_id=106
-2026-12-01 00:03:01.527 INFO    orderdesk.orders: order placed order_id=106 customer=C-1182 total=4008.46
-2026-12-01 00:03:04.461 INFO    orderdesk.orders: placing order customer=C-1111 lines=[('SKU-HUB', 2), ('SKU-STAND', 3)] coupon=WELCOME10
-2026-12-01 00:03:04.461 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=2 available=709
-2026-12-01 00:03:04.461 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=3 available=709
-2026-12-01 00:03:04.461 DEBUG   orderdesk.pricing: priced subtotal=8295.00 discount=829.50 tax=1343.79 total=8809.29
-2026-12-01 00:03:04.461 DEBUG   orderdesk.storage: saved order_id=107
-2026-12-01 00:03:04.461 INFO    orderdesk.orders: order placed order_id=107 customer=C-1111 total=8809.29
-2026-12-01 00:03:06.049 INFO    orderdesk.orders: placing order customer=C-1123 lines=[('SKU-HUB', 1), ('SKU-STAND', 1)] coupon=None
-2026-12-01 00:03:06.049 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=1 available=708
-2026-12-01 00:03:06.049 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=1 available=708
-2026-12-01 00:03:06.049 DEBUG   orderdesk.pricing: priced subtotal=3198.00 discount=0.00 tax=575.64 total=3773.64
-2026-12-01 00:03:06.049 DEBUG   orderdesk.storage: saved order_id=108
-2026-12-01 00:03:06.049 INFO    orderdesk.orders: order placed order_id=108 customer=C-1123 total=3773.64
-2026-12-01 00:03:07.717 INFO    orderdesk.orders: placing order customer=C-1030 lines=[('SKU-HUB', 1)] coupon=FEST20
-2026-12-01 00:03:07.717 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=1 available=707
-2026-12-01 00:03:07.717 DEBUG   orderdesk.pricing: priced subtotal=1299.00 discount=259.80 tax=187.06 total=1226.26
-2026-12-01 00:03:07.717 DEBUG   orderdesk.storage: saved order_id=109
-2026-12-01 00:03:07.717 INFO    orderdesk.orders: order placed order_id=109 customer=C-1030 total=1226.26
-2026-12-01 00:03:07.800 INFO    orderdesk.orders: placing order customer=C-1018 lines=[('SKU-MOUSE', 2)] coupon=FEST20
-2026-12-01 00:03:07.800 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=2 available=705
-2026-12-01 00:03:07.800 DEBUG   orderdesk.pricing: priced subtotal=1598.00 discount=319.60 tax=230.11 total=1508.51
-2026-12-01 00:03:07.800 DEBUG   orderdesk.storage: saved order_id=110
-2026-12-01 00:03:07.800 INFO    orderdesk.orders: order placed order_id=110 customer=C-1018 total=1508.51
-2026-12-01 00:03:09.075 INFO    orderdesk.orders: placing order customer=C-1174 lines=[('SKU-USB-C', 4)] coupon=FEST20
-2026-12-01 00:03:09.075 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=4 available=1884
-2026-12-01 00:03:09.075 DEBUG   orderdesk.pricing: priced subtotal=996.00 discount=199.20 tax=143.42 total=940.22
-2026-12-01 00:03:09.075 DEBUG   orderdesk.storage: saved order_id=111
-2026-12-01 00:03:09.075 INFO    orderdesk.orders: order placed order_id=111 customer=C-1174 total=940.22
-2026-12-01 00:03:10.836 INFO    orderdesk.orders: placing order customer=C-1035 lines=[('SKU-USB-C', 4), ('SKU-STAND', 1)] coupon=None
-2026-12-01 00:03:10.836 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=4 available=1880
-2026-12-01 00:03:10.836 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=1 available=707
-2026-12-01 00:03:10.836 DEBUG   orderdesk.pricing: priced subtotal=2895.00 discount=0.00 tax=521.10 total=3416.10
-2026-12-01 00:03:10.836 DEBUG   orderdesk.storage: saved order_id=112
-2026-12-01 00:03:10.836 INFO    orderdesk.orders: order placed order_id=112 customer=C-1035 total=3416.10
-2026-12-01 00:03:10.945 INFO    orderdesk.orders: placing order customer=C-1085 lines=[('SKU-USB-C', 2), ('SKU-STAND', 2)] coupon=None
-2026-12-01 00:03:10.945 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=2 available=1878
-2026-12-01 00:03:10.945 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=2 available=705
-2026-12-01 00:03:10.945 DEBUG   orderdesk.pricing: priced subtotal=4296.00 discount=0.00 tax=773.28 total=5069.28
-2026-12-01 00:03:10.945 DEBUG   orderdesk.storage: saved order_id=113
-2026-12-01 00:03:10.945 INFO    orderdesk.orders: order placed order_id=113 customer=C-1085 total=5069.28
-2026-12-01 00:03:12.812 INFO    orderdesk.orders: placing order customer=C-1193 lines=[('SKU-USB-C', 4), ('SKU-HUB', 3)] coupon=None
-2026-12-01 00:03:12.812 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=4 available=1874
-2026-12-01 00:03:12.812 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=3 available=704
-2026-12-01 00:03:12.812 DEBUG   orderdesk.pricing: priced subtotal=4893.00 discount=0.00 tax=880.74 total=5773.74
-2026-12-01 00:03:12.812 DEBUG   orderdesk.storage: saved order_id=114
-2026-12-01 00:03:12.812 INFO    orderdesk.orders: order placed order_id=114 customer=C-1193 total=5773.74
-2026-12-01 00:03:14.727 INFO    orderdesk.orders: placing order customer=C-1158 lines=[('SKU-USB-C', 4)] coupon=None
-2026-12-01 00:03:14.727 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=4 available=1870
-2026-12-01 00:03:14.727 DEBUG   orderdesk.pricing: priced subtotal=996.00 discount=0.00 tax=179.28 total=1175.28
-2026-12-01 00:03:14.727 DEBUG   orderdesk.storage: saved order_id=115
-2026-12-01 00:03:14.727 INFO    orderdesk.orders: order placed order_id=115 customer=C-1158 total=1175.28
-2026-12-01 00:03:14.954 INFO    orderdesk.orders: placing order customer=C-1086 lines=[('SKU-HUB', 2), ('SKU-STAND', 3)] coupon=None
-2026-12-01 00:03:14.954 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=2 available=702
-2026-12-01 00:03:14.954 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=3 available=702
-2026-12-01 00:03:14.954 DEBUG   orderdesk.pricing: priced subtotal=8295.00 discount=0.00 tax=1493.10 total=9788.10
-2026-12-01 00:03:14.954 DEBUG   orderdesk.storage: saved order_id=116
-2026-12-01 00:03:14.954 INFO    orderdesk.orders: order placed order_id=116 customer=C-1086 total=9788.10
-2026-12-01 00:03:16.855 INFO    orderdesk.orders: placing order customer=C-1135 lines=[('SKU-STAND', 3), ('SKU-MOUSE', 2)] coupon=None
-2026-12-01 00:03:16.855 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=3 available=699
-2026-12-01 00:03:16.855 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=2 available=703
-2026-12-01 00:03:16.855 DEBUG   orderdesk.pricing: priced subtotal=7295.00 discount=0.00 tax=1313.10 total=8608.10
-2026-12-01 00:03:16.855 DEBUG   orderdesk.storage: saved order_id=117
-2026-12-01 00:03:16.855 INFO    orderdesk.orders: order placed order_id=117 customer=C-1135 total=8608.10
-2026-12-01 00:03:18.280 INFO    orderdesk.orders: placing order customer=C-1044 lines=[('SKU-MOUSE', 3)] coupon=None
-2026-12-01 00:03:18.280 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=3 available=700
-2026-12-01 00:03:18.280 DEBUG   orderdesk.pricing: priced subtotal=2397.00 discount=0.00 tax=431.46 total=2828.46
-2026-12-01 00:03:18.280 DEBUG   orderdesk.storage: saved order_id=118
-2026-12-01 00:03:18.280 INFO    orderdesk.orders: order placed order_id=118 customer=C-1044 total=2828.46
-2026-12-01 00:03:20.334 INFO    orderdesk.orders: placing order customer=C-1082 lines=[('SKU-MOUSE', 4), ('SKU-USB-C', 4)] coupon=WELCOME10
-2026-12-01 00:03:20.334 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=4 available=696
-2026-12-01 00:03:20.334 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=4 available=1866
-2026-12-01 00:03:20.334 DEBUG   orderdesk.pricing: priced subtotal=4192.00 discount=419.20 tax=679.10 total=4451.90
-2026-12-01 00:03:20.334 DEBUG   orderdesk.storage: saved order_id=119
-2026-12-01 00:03:20.334 INFO    orderdesk.orders: order placed order_id=119 customer=C-1082 total=4451.90
-2026-12-01 00:03:21.424 INFO    orderdesk.orders: placing order customer=C-1020 lines=[('SKU-USB-C', 1)] coupon=None
-2026-12-01 00:03:21.424 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=1 available=1865
-2026-12-01 00:03:21.424 DEBUG   orderdesk.pricing: priced subtotal=249.00 discount=0.00 tax=44.82 total=293.82
-2026-12-01 00:03:21.424 DEBUG   orderdesk.storage: saved order_id=120
-2026-12-01 00:03:21.424 INFO    orderdesk.orders: order placed order_id=120 customer=C-1020 total=293.82
-2026-12-01 00:03:23.560 INFO    orderdesk.orders: placing order customer=C-1188 lines=[('SKU-HUB', 2)] coupon=None
-2026-12-01 00:03:23.560 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=2 available=700
-2026-12-01 00:03:23.560 DEBUG   orderdesk.pricing: priced subtotal=2598.00 discount=0.00 tax=467.64 total=3065.64
-2026-12-01 00:03:23.560 DEBUG   orderdesk.storage: saved order_id=121
-2026-12-01 00:03:23.560 INFO    orderdesk.orders: order placed order_id=121 customer=C-1188 total=3065.64
-2026-12-01 00:03:25.787 INFO    orderdesk.orders: placing order customer=C-1153 lines=[('SKU-MOUSE', 1), ('SKU-STAND', 4)] coupon=WELCOME10
-2026-12-01 00:03:25.787 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=1 available=695
-2026-12-01 00:03:25.787 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=4 available=695
-2026-12-01 00:03:25.787 DEBUG   orderdesk.pricing: priced subtotal=8395.00 discount=839.50 tax=1359.99 total=8915.49
-2026-12-01 00:03:25.787 DEBUG   orderdesk.storage: saved order_id=122
-2026-12-01 00:03:25.787 INFO    orderdesk.orders: order placed order_id=122 customer=C-1153 total=8915.49
-2026-12-01 00:03:25.902 INFO    orderdesk.orders: placing order customer=C-1073 lines=[('SKU-HUB', 3), ('SKU-STAND', 2)] coupon=None
-2026-12-01 00:03:25.902 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=3 available=697
-2026-12-01 00:03:25.902 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=2 available=693
-2026-12-01 00:03:25.902 DEBUG   orderdesk.pricing: priced subtotal=7695.00 discount=0.00 tax=1385.10 total=9080.10
-2026-12-01 00:03:25.902 DEBUG   orderdesk.storage: saved order_id=123
-2026-12-01 00:03:25.902 INFO    orderdesk.orders: order placed order_id=123 customer=C-1073 total=9080.10
-2026-12-01 00:03:26.131 INFO    orderdesk.orders: placing order customer=C-1021 lines=[('SKU-STAND', 1)] coupon=None
-2026-12-01 00:03:26.131 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=1 available=692
-2026-12-01 00:03:26.131 DEBUG   orderdesk.pricing: priced subtotal=1899.00 discount=0.00 tax=341.82 total=2240.82
-2026-12-01 00:03:26.131 DEBUG   orderdesk.storage: saved order_id=124
-2026-12-01 00:03:26.131 INFO    orderdesk.orders: order placed order_id=124 customer=C-1021 total=2240.82
-2026-12-01 00:03:28.175 INFO    orderdesk.orders: placing order customer=C-1061 lines=[('SKU-MOUSE', 4)] coupon=None
-2026-12-01 00:03:28.175 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=4 available=691
-2026-12-01 00:03:28.175 DEBUG   orderdesk.pricing: priced subtotal=3196.00 discount=0.00 tax=575.28 total=3771.28
-2026-12-01 00:03:28.175 DEBUG   orderdesk.storage: saved order_id=125
-2026-12-01 00:03:28.175 INFO    orderdesk.orders: order placed order_id=125 customer=C-1061 total=3771.28
-2026-12-01 00:03:31.067 INFO    orderdesk.orders: placing order customer=C-1157 lines=[('SKU-USB-C', 2), ('SKU-STAND', 2)] coupon=WELCOME10
-2026-12-01 00:03:31.067 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=2 available=1863
-2026-12-01 00:03:31.067 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=2 available=690
-2026-12-01 00:03:31.067 DEBUG   orderdesk.pricing: priced subtotal=4296.00 discount=429.60 tax=695.95 total=4562.35
-2026-12-01 00:03:31.067 DEBUG   orderdesk.storage: saved order_id=126
-2026-12-01 00:03:31.067 INFO    orderdesk.orders: order placed order_id=126 customer=C-1157 total=4562.35
-2026-12-01 00:03:31.858 INFO    orderdesk.orders: placing order customer=C-1110 lines=[('SKU-STAND', 2)] coupon=None
-2026-12-01 00:03:31.858 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=2 available=688
-2026-12-01 00:03:31.858 DEBUG   orderdesk.pricing: priced subtotal=3798.00 discount=0.00 tax=683.64 total=4481.64
-2026-12-01 00:03:31.858 DEBUG   orderdesk.storage: saved order_id=127
-2026-12-01 00:03:31.858 INFO    orderdesk.orders: order placed order_id=127 customer=C-1110 total=4481.64
-2026-12-01 00:03:33.254 INFO    orderdesk.orders: placing order customer=C-1060 lines=[('SKU-HUB', 4), ('SKU-STAND', 3)] coupon=WELCOME10
-2026-12-01 00:03:33.254 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=4 available=693
-2026-12-01 00:03:33.254 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=3 available=685
-2026-12-01 00:03:33.254 DEBUG   orderdesk.pricing: priced subtotal=10893.00 discount=1089.30 tax=1764.67 total=11568.37
-2026-12-01 00:03:33.254 DEBUG   orderdesk.storage: saved order_id=128
-2026-12-01 00:03:33.254 INFO    orderdesk.orders: order placed order_id=128 customer=C-1060 total=11568.37
-2026-12-01 00:03:35.052 INFO    orderdesk.orders: placing order customer=C-1196 lines=[('SKU-STAND', 4), ('SKU-MOUSE', 1)] coupon=None
-2026-12-01 00:03:35.052 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=4 available=681
-2026-12-01 00:03:35.052 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=1 available=690
-2026-12-01 00:03:35.052 DEBUG   orderdesk.pricing: priced subtotal=8395.00 discount=0.00 tax=1511.10 total=9906.10
-2026-12-01 00:03:35.052 DEBUG   orderdesk.storage: saved order_id=129
-2026-12-01 00:03:35.052 INFO    orderdesk.orders: order placed order_id=129 customer=C-1196 total=9906.10
-2026-12-01 00:03:36.047 INFO    orderdesk.orders: placing order customer=C-4520 lines=[('SKU-STAND', 1)] coupon=None
-2026-12-01 00:03:36.047 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=1 available=680
-2026-12-01 00:03:36.047 DEBUG   orderdesk.pricing: priced subtotal=1899.00 discount=0.00 tax=341.82 total=2240.82
-2026-12-01 00:03:36.047 DEBUG   orderdesk.storage: saved order_id=130
-2026-12-01 00:03:36.047 INFO    orderdesk.orders: order placed order_id=130 customer=C-4520 total=2240.82
-2026-12-01 00:03:36.047 INFO    orderdesk.app: receipt emailed order_id=130 customer=C-4520 total=2240.82
-2026-12-01 00:03:37.170 INFO    orderdesk.orders: placing order customer=C-1016 lines=[('SKU-USB-C', 1), ('SKU-STAND', 4)] coupon=None
-2026-12-01 00:03:37.170 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=1 available=1862
-2026-12-01 00:03:37.170 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=4 available=676
-2026-12-01 00:03:37.170 DEBUG   orderdesk.pricing: priced subtotal=7845.00 discount=0.00 tax=1412.10 total=9257.10
-2026-12-01 00:03:37.170 DEBUG   orderdesk.storage: saved order_id=131
-2026-12-01 00:03:37.170 INFO    orderdesk.orders: order placed order_id=131 customer=C-1016 total=9257.10
-2026-12-01 00:03:38.143 INFO    orderdesk.orders: placing order customer=C-1070 lines=[('SKU-HUB', 1), ('SKU-MOUSE', 2)] coupon=None
-2026-12-01 00:03:38.143 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=1 available=692
-2026-12-01 00:03:38.143 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=2 available=688
-2026-12-01 00:03:38.143 DEBUG   orderdesk.pricing: priced subtotal=2897.00 discount=0.00 tax=521.46 total=3418.46
-2026-12-01 00:03:38.143 DEBUG   orderdesk.storage: saved order_id=132
-2026-12-01 00:03:38.143 INFO    orderdesk.orders: order placed order_id=132 customer=C-1070 total=3418.46
-2026-12-01 00:03:39.282 INFO    orderdesk.orders: placing order customer=C-1065 lines=[('SKU-USB-C', 1), ('SKU-STAND', 1)] coupon=None
-2026-12-01 00:03:39.282 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=1 available=1861
-2026-12-01 00:03:39.282 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=1 available=675
-2026-12-01 00:03:39.282 DEBUG   orderdesk.pricing: priced subtotal=2148.00 discount=0.00 tax=386.64 total=2534.64
-2026-12-01 00:03:39.282 DEBUG   orderdesk.storage: saved order_id=133
-2026-12-01 00:03:39.282 INFO    orderdesk.orders: order placed order_id=133 customer=C-1065 total=2534.64
-2026-12-01 00:03:41.089 INFO    orderdesk.orders: placing order customer=C-1162 lines=[('SKU-STAND', 2)] coupon=FEST20
-2026-12-01 00:03:41.089 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=2 available=673
-2026-12-01 00:03:41.089 DEBUG   orderdesk.pricing: priced subtotal=3798.00 discount=759.60 tax=546.91 total=3585.31
-2026-12-01 00:03:41.089 DEBUG   orderdesk.storage: saved order_id=134
-2026-12-01 00:03:41.089 INFO    orderdesk.orders: order placed order_id=134 customer=C-1162 total=3585.31
-2026-12-01 00:03:42.025 INFO    orderdesk.orders: placing order customer=C-1115 lines=[('SKU-HUB', 3), ('SKU-MOUSE', 2)] coupon=None
-2026-12-01 00:03:42.025 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=3 available=689
-2026-12-01 00:03:42.025 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=2 available=686
-2026-12-01 00:03:42.025 DEBUG   orderdesk.pricing: priced subtotal=5495.00 discount=0.00 tax=989.10 total=6484.10
-2026-12-01 00:03:42.025 DEBUG   orderdesk.storage: saved order_id=135
-2026-12-01 00:03:42.025 INFO    orderdesk.orders: order placed order_id=135 customer=C-1115 total=6484.10
-2026-12-01 00:03:43.187 INFO    orderdesk.orders: placing order customer=C-1108 lines=[('SKU-MOUSE', 4)] coupon=FEST20
-2026-12-01 00:03:43.187 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=4 available=682
-2026-12-01 00:03:43.187 DEBUG   orderdesk.pricing: priced subtotal=3196.00 discount=639.20 tax=460.22 total=3017.02
-2026-12-01 00:03:43.187 DEBUG   orderdesk.storage: saved order_id=136
-2026-12-01 00:03:43.187 INFO    orderdesk.orders: order placed order_id=136 customer=C-1108 total=3017.02
-2026-12-01 00:03:45.516 INFO    orderdesk.orders: placing order customer=C-1171 lines=[('SKU-MOUSE', 1)] coupon=FEST20
-2026-12-01 00:03:45.516 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=1 available=681
-2026-12-01 00:03:45.516 DEBUG   orderdesk.pricing: priced subtotal=799.00 discount=159.80 tax=115.06 total=754.26
-2026-12-01 00:03:45.516 DEBUG   orderdesk.storage: saved order_id=137
-2026-12-01 00:03:45.516 INFO    orderdesk.orders: order placed order_id=137 customer=C-1171 total=754.26
-2026-12-01 00:03:45.645 INFO    orderdesk.orders: placing order customer=C-1029 lines=[('SKU-STAND', 3)] coupon=WELCOME10
-2026-12-01 00:03:45.645 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=3 available=670
-2026-12-01 00:03:45.645 DEBUG   orderdesk.pricing: priced subtotal=5697.00 discount=569.70 tax=922.91 total=6050.21
-2026-12-01 00:03:45.645 DEBUG   orderdesk.storage: saved order_id=138
-2026-12-01 00:03:45.645 INFO    orderdesk.orders: order placed order_id=138 customer=C-1029 total=6050.21
-2026-12-01 00:03:47.374 INFO    orderdesk.orders: placing order customer=C-1023 lines=[('SKU-MOUSE', 4), ('SKU-USB-C', 3)] coupon=WELCOME10
-2026-12-01 00:03:47.374 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=4 available=677
-2026-12-01 00:03:47.374 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=3 available=1858
-2026-12-01 00:03:47.374 DEBUG   orderdesk.pricing: priced subtotal=3943.00 discount=394.30 tax=638.77 total=4187.47
-2026-12-01 00:03:47.374 DEBUG   orderdesk.storage: saved order_id=139
-2026-12-01 00:03:47.374 INFO    orderdesk.orders: order placed order_id=139 customer=C-1023 total=4187.47
-2026-12-01 00:03:49.593 INFO    orderdesk.orders: placing order customer=C-1070 lines=[('SKU-STAND', 3), ('SKU-MOUSE', 2)] coupon=WELCOME10
-2026-12-01 00:03:49.593 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=3 available=667
-2026-12-01 00:03:49.593 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=2 available=675
-2026-12-01 00:03:49.593 DEBUG   orderdesk.pricing: priced subtotal=7295.00 discount=729.50 tax=1181.79 total=7747.29
-2026-12-01 00:03:49.593 DEBUG   orderdesk.storage: saved order_id=140
-2026-12-01 00:03:49.593 INFO    orderdesk.orders: order placed order_id=140 customer=C-1070 total=7747.29
-2026-12-01 00:03:50.558 INFO    orderdesk.orders: placing order customer=C-1079 lines=[('SKU-MOUSE', 2)] coupon=None
-2026-12-01 00:03:50.558 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=2 available=673
-2026-12-01 00:03:50.558 DEBUG   orderdesk.pricing: priced subtotal=1598.00 discount=0.00 tax=287.64 total=1885.64
-2026-12-01 00:03:50.558 DEBUG   orderdesk.storage: saved order_id=141
-2026-12-01 00:03:50.558 INFO    orderdesk.orders: order placed order_id=141 customer=C-1079 total=1885.64
-2026-12-01 00:03:51.264 INFO    orderdesk.orders: placing order customer=C-1134 lines=[('SKU-HUB', 1)] coupon=FEST20
-2026-12-01 00:03:51.264 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=1 available=688
-2026-12-01 00:03:51.264 DEBUG   orderdesk.pricing: priced subtotal=1299.00 discount=259.80 tax=187.06 total=1226.26
-2026-12-01 00:03:51.264 DEBUG   orderdesk.storage: saved order_id=142
-2026-12-01 00:03:51.264 INFO    orderdesk.orders: order placed order_id=142 customer=C-1134 total=1226.26
-2026-12-01 00:03:53.685 INFO    orderdesk.orders: placing order customer=C-1185 lines=[('SKU-STAND', 4), ('SKU-USB-C', 3)] coupon=FEST20
-2026-12-01 00:03:53.685 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=4 available=663
-2026-12-01 00:03:53.685 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=3 available=1855
-2026-12-01 00:03:53.685 DEBUG   orderdesk.pricing: priced subtotal=8343.00 discount=1668.60 tax=1201.39 total=7875.79
-2026-12-01 00:03:53.685 DEBUG   orderdesk.storage: saved order_id=143
-2026-12-01 00:03:53.685 INFO    orderdesk.orders: order placed order_id=143 customer=C-1185 total=7875.79
-2026-12-01 00:03:54.440 INFO    orderdesk.orders: placing order customer=C-1104 lines=[('SKU-STAND', 1), ('SKU-USB-C', 1)] coupon=None
-2026-12-01 00:03:54.440 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=1 available=662
-2026-12-01 00:03:54.440 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=1 available=1854
-2026-12-01 00:03:54.440 DEBUG   orderdesk.pricing: priced subtotal=2148.00 discount=0.00 tax=386.64 total=2534.64
-2026-12-01 00:03:54.440 DEBUG   orderdesk.storage: saved order_id=144
-2026-12-01 00:03:54.440 INFO    orderdesk.orders: order placed order_id=144 customer=C-1104 total=2534.64
-2026-12-01 00:03:55.042 INFO    orderdesk.orders: placing order customer=C-1093 lines=[('SKU-MOUSE', 4), ('SKU-USB-C', 3)] coupon=WELCOME10
-2026-12-01 00:03:55.042 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=4 available=669
-2026-12-01 00:03:55.042 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=3 available=1851
-2026-12-01 00:03:55.042 DEBUG   orderdesk.pricing: priced subtotal=3943.00 discount=394.30 tax=638.77 total=4187.47
-2026-12-01 00:03:55.042 DEBUG   orderdesk.storage: saved order_id=145
-2026-12-01 00:03:55.042 INFO    orderdesk.orders: order placed order_id=145 customer=C-1093 total=4187.47
-2026-12-01 00:03:56.376 INFO    orderdesk.orders: placing order customer=C-1069 lines=[('SKU-USB-C', 3), ('SKU-HUB', 1)] coupon=None
-2026-12-01 00:03:56.376 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=3 available=1848
-2026-12-01 00:03:56.376 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=1 available=687
-2026-12-01 00:03:56.376 DEBUG   orderdesk.pricing: priced subtotal=2046.00 discount=0.00 tax=368.28 total=2414.28
-2026-12-01 00:03:56.376 DEBUG   orderdesk.storage: saved order_id=146
-2026-12-01 00:03:56.376 INFO    orderdesk.orders: order placed order_id=146 customer=C-1069 total=2414.28
-2026-12-01 00:03:58.486 INFO    orderdesk.orders: placing order customer=C-1117 lines=[('SKU-HUB', 1)] coupon=FEST20
-2026-12-01 00:03:58.486 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=1 available=686
-2026-12-01 00:03:58.486 DEBUG   orderdesk.pricing: priced subtotal=1299.00 discount=259.80 tax=187.06 total=1226.26
-2026-12-01 00:03:58.486 DEBUG   orderdesk.storage: saved order_id=147
-2026-12-01 00:03:58.486 INFO    orderdesk.orders: order placed order_id=147 customer=C-1117 total=1226.26
-2026-12-01 00:03:58.836 INFO    orderdesk.orders: placing order customer=C-1046 lines=[('SKU-HUB', 2)] coupon=WELCOME10
-2026-12-01 00:03:58.836 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=2 available=684
-2026-12-01 00:03:58.836 DEBUG   orderdesk.pricing: priced subtotal=2598.00 discount=259.80 tax=420.88 total=2759.08
-2026-12-01 00:03:58.836 DEBUG   orderdesk.storage: saved order_id=148
-2026-12-01 00:03:58.836 INFO    orderdesk.orders: order placed order_id=148 customer=C-1046 total=2759.08
-2026-12-01 00:03:59.836 INFO    orderdesk.orders: placing order customer=C-1152 lines=[('SKU-STAND', 1), ('SKU-USB-C', 4)] coupon=None
-2026-12-01 00:03:59.836 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=1 available=661
-2026-12-01 00:03:59.836 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=4 available=1844
-2026-12-01 00:03:59.836 DEBUG   orderdesk.pricing: priced subtotal=2895.00 discount=0.00 tax=521.10 total=3416.10
-2026-12-01 00:03:59.836 DEBUG   orderdesk.storage: saved order_id=149
-2026-12-01 00:03:59.836 INFO    orderdesk.orders: order placed order_id=149 customer=C-1152 total=3416.10
-2026-12-01 00:04:00.870 INFO    orderdesk.orders: placing order customer=C-1180 lines=[('SKU-MOUSE', 3)] coupon=WELCOME10
-2026-12-01 00:04:00.870 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=3 available=666
-2026-12-01 00:04:00.870 DEBUG   orderdesk.pricing: priced subtotal=2397.00 discount=239.70 tax=388.31 total=2545.61
-2026-12-01 00:04:00.870 DEBUG   orderdesk.storage: saved order_id=150
-2026-12-01 00:04:00.870 INFO    orderdesk.orders: order placed order_id=150 customer=C-1180 total=2545.61
-2026-12-01 00:04:03.379 INFO    orderdesk.orders: placing order customer=C-1043 lines=[('SKU-USB-C', 4), ('SKU-MOUSE', 4)] coupon=WELCOME10
-2026-12-01 00:04:03.379 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=4 available=1840
-2026-12-01 00:04:03.379 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=4 available=662
-2026-12-01 00:04:03.379 DEBUG   orderdesk.pricing: priced subtotal=4192.00 discount=419.20 tax=679.10 total=4451.90
-2026-12-01 00:04:03.379 DEBUG   orderdesk.storage: saved order_id=151
-2026-12-01 00:04:03.379 INFO    orderdesk.orders: order placed order_id=151 customer=C-1043 total=4451.90
-2026-12-01 00:04:04.723 INFO    orderdesk.orders: placing order customer=C-1133 lines=[('SKU-USB-C', 4)] coupon=WELCOME10
-2026-12-01 00:04:04.723 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=4 available=1836
-2026-12-01 00:04:04.723 DEBUG   orderdesk.pricing: priced subtotal=996.00 discount=99.60 tax=161.35 total=1057.75
-2026-12-01 00:04:04.723 DEBUG   orderdesk.storage: saved order_id=152
-2026-12-01 00:04:04.723 INFO    orderdesk.orders: order placed order_id=152 customer=C-1133 total=1057.75
-2026-12-01 00:04:07.297 INFO    orderdesk.orders: placing order customer=C-1105 lines=[('SKU-MOUSE', 4), ('SKU-HUB', 4)] coupon=None
-2026-12-01 00:04:07.297 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=4 available=658
-2026-12-01 00:04:07.297 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=4 available=680
-2026-12-01 00:04:07.297 DEBUG   orderdesk.pricing: priced subtotal=8392.00 discount=0.00 tax=1510.56 total=9902.56
-2026-12-01 00:04:07.297 DEBUG   orderdesk.storage: saved order_id=153
-2026-12-01 00:04:07.297 INFO    orderdesk.orders: order placed order_id=153 customer=C-1105 total=9902.56
-2026-12-01 00:04:07.846 INFO    orderdesk.orders: placing order customer=C-1038 lines=[('SKU-STAND', 3), ('SKU-HUB', 1)] coupon=None
-2026-12-01 00:04:07.846 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=3 available=658
-2026-12-01 00:04:07.846 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=1 available=679
-2026-12-01 00:04:07.846 DEBUG   orderdesk.pricing: priced subtotal=6996.00 discount=0.00 tax=1259.28 total=8255.28
-2026-12-01 00:04:07.846 DEBUG   orderdesk.storage: saved order_id=154
-2026-12-01 00:04:07.846 INFO    orderdesk.orders: order placed order_id=154 customer=C-1038 total=8255.28
-2026-12-01 00:04:08.889 INFO    orderdesk.orders: placing order customer=C-1124 lines=[('SKU-USB-C', 1), ('SKU-MOUSE', 1)] coupon=WELCOME10
-2026-12-01 00:04:08.889 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=1 available=1835
-2026-12-01 00:04:08.889 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=1 available=657
-2026-12-01 00:04:08.889 DEBUG   orderdesk.pricing: priced subtotal=1048.00 discount=104.80 tax=169.78 total=1112.98
-2026-12-01 00:04:08.889 DEBUG   orderdesk.storage: saved order_id=155
-2026-12-01 00:04:08.889 INFO    orderdesk.orders: order placed order_id=155 customer=C-1124 total=1112.98
-2026-12-01 00:04:10.857 INFO    orderdesk.orders: placing order customer=C-1087 lines=[('SKU-HUB', 3), ('SKU-USB-C', 1)] coupon=None
-2026-12-01 00:04:10.857 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=3 available=676
-2026-12-01 00:04:10.857 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=1 available=1834
-2026-12-01 00:04:10.857 DEBUG   orderdesk.pricing: priced subtotal=4146.00 discount=0.00 tax=746.28 total=4892.28
-2026-12-01 00:04:10.857 DEBUG   orderdesk.storage: saved order_id=156
-2026-12-01 00:04:10.857 INFO    orderdesk.orders: order placed order_id=156 customer=C-1087 total=4892.28
-2026-12-01 00:04:13.518 INFO    orderdesk.orders: placing order customer=C-1043 lines=[('SKU-HUB', 1), ('SKU-STAND', 3)] coupon=None
-2026-12-01 00:04:13.518 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=1 available=675
-2026-12-01 00:04:13.518 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=3 available=655
-2026-12-01 00:04:13.518 DEBUG   orderdesk.pricing: priced subtotal=6996.00 discount=0.00 tax=1259.28 total=8255.28
-2026-12-01 00:04:13.518 DEBUG   orderdesk.storage: saved order_id=157
-2026-12-01 00:04:13.518 INFO    orderdesk.orders: order placed order_id=157 customer=C-1043 total=8255.28
-2026-12-01 00:04:14.899 INFO    orderdesk.orders: placing order customer=C-1147 lines=[('SKU-STAND', 1), ('SKU-USB-C', 1)] coupon=None
-2026-12-01 00:04:14.899 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=1 available=654
-2026-12-01 00:04:14.899 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=1 available=1833
-2026-12-01 00:04:14.899 DEBUG   orderdesk.pricing: priced subtotal=2148.00 discount=0.00 tax=386.64 total=2534.64
-2026-12-01 00:04:14.899 DEBUG   orderdesk.storage: saved order_id=158
-2026-12-01 00:04:14.899 INFO    orderdesk.orders: order placed order_id=158 customer=C-1147 total=2534.64
-2026-12-01 00:04:15.612 INFO    orderdesk.orders: placing order customer=C-1009 lines=[('SKU-USB-C', 3), ('SKU-HUB', 4)] coupon=FEST20
-2026-12-01 00:04:15.612 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=3 available=1830
-2026-12-01 00:04:15.612 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=4 available=671
-2026-12-01 00:04:15.612 DEBUG   orderdesk.pricing: priced subtotal=5943.00 discount=1188.60 tax=855.79 total=5610.19
-2026-12-01 00:04:15.612 DEBUG   orderdesk.storage: saved order_id=159
-2026-12-01 00:04:15.612 INFO    orderdesk.orders: order placed order_id=159 customer=C-1009 total=5610.19
-2026-12-01 00:04:16.019 INFO    orderdesk.orders: placing order customer=C-1163 lines=[('SKU-STAND', 4)] coupon=None
-2026-12-01 00:04:16.019 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=4 available=650
-2026-12-01 00:04:16.019 DEBUG   orderdesk.pricing: priced subtotal=7596.00 discount=0.00 tax=1367.28 total=8963.28
-2026-12-01 00:04:16.019 DEBUG   orderdesk.storage: saved order_id=160
-2026-12-01 00:04:16.019 INFO    orderdesk.orders: order placed order_id=160 customer=C-1163 total=8963.28
-2026-12-01 00:04:16.019 ERROR   orderdesk.app: support lookup order_id=90 receipt_customer=C-1093 stored_customer=C-1166
-2026-12-01 00:04:16.019 ERROR   orderdesk.app: support lookup order_id=91 receipt_customer=C-1005 stored_customer=C-1072
+2026-12-01 00:02:30.753 DEBUG   orderdesk.app: cart quote lines=1 subtotal=3995.00 cache_hits=0 cache_misses=1
+2026-12-01 00:02:30.822 DEBUG   orderdesk.app: cart quote lines=2 subtotal=44155.05 cache_hits=0 cache_misses=3
+2026-12-01 00:02:31.263 DEBUG   orderdesk.app: cart quote lines=3 subtotal=34689.10 cache_hits=0 cache_misses=6
+2026-12-01 00:02:31.454 DEBUG   orderdesk.app: cart quote lines=3 subtotal=34453.65 cache_hits=0 cache_misses=9
+2026-12-01 00:02:31.935 DEBUG   orderdesk.app: cart quote lines=2 subtotal=48255.55 cache_hits=1 cache_misses=10
+2026-12-01 00:02:32.389 DEBUG   orderdesk.app: cart quote lines=2 subtotal=10602.60 cache_hits=1 cache_misses=12
+2026-12-01 00:02:32.609 DEBUG   orderdesk.app: cart quote lines=1 subtotal=5196.00 cache_hits=1 cache_misses=13
+2026-12-01 00:02:32.866 DEBUG   orderdesk.app: cart quote lines=1 subtotal=11691.00 cache_hits=2 cache_misses=13
+2026-12-01 00:02:33.150 DEBUG   orderdesk.app: cart quote lines=3 subtotal=25339.55 cache_hits=3 cache_misses=15
+2026-12-01 00:02:33.490 DEBUG   orderdesk.app: cart quote lines=3 subtotal=14793.00 cache_hits=3 cache_misses=18
+2026-12-01 00:02:33.808 DEBUG   orderdesk.app: cart quote lines=2 subtotal=19238.00 cache_hits=3 cache_misses=20
+2026-12-01 00:02:34.109 DEBUG   orderdesk.app: cart quote lines=3 subtotal=48526.50 cache_hits=3 cache_misses=23
+2026-12-01 00:02:34.438 DEBUG   orderdesk.app: cart quote lines=3 subtotal=11489.00 cache_hits=4 cache_misses=25
+2026-12-01 00:02:34.912 DEBUG   orderdesk.app: cart quote lines=2 subtotal=17372.55 cache_hits=6 cache_misses=25
+2026-12-01 00:02:35.190 DEBUG   orderdesk.app: cart quote lines=3 subtotal=55977.60 cache_hits=6 cache_misses=28
+2026-12-01 00:02:35.434 DEBUG   orderdesk.app: cart quote lines=3 subtotal=17529.00 cache_hits=6 cache_misses=31
+2026-12-01 00:02:35.808 DEBUG   orderdesk.app: cart quote lines=2 subtotal=14787.00 cache_hits=7 cache_misses=32
+2026-12-01 00:02:35.965 DEBUG   orderdesk.app: cart quote lines=2 subtotal=5235.60 cache_hits=8 cache_misses=33
+2026-12-01 00:02:36.150 DEBUG   orderdesk.app: cart quote lines=2 subtotal=37137.50 cache_hits=9 cache_misses=34
+2026-12-01 00:02:36.640 DEBUG   orderdesk.app: cart quote lines=2 subtotal=27638.55 cache_hits=10 cache_misses=35
+2026-12-01 00:02:36.925 DEBUG   orderdesk.app: cart quote lines=3 subtotal=40702.15 cache_hits=13 cache_misses=35
+2026-12-01 00:02:37.222 DEBUG   orderdesk.app: cart quote lines=3 subtotal=33032.50 cache_hits=14 cache_misses=37
+2026-12-01 00:02:37.277 DEBUG   orderdesk.app: cart quote lines=1 subtotal=2602.05 cache_hits=14 cache_misses=38
+2026-12-01 00:02:37.514 DEBUG   orderdesk.app: cart quote lines=2 subtotal=7396.00 cache_hits=15 cache_misses=39
+2026-12-01 00:02:37.825 DEBUG   orderdesk.app: cart quote lines=2 subtotal=28739.00 cache_hits=15 cache_misses=41
+2026-12-01 00:02:37.884 DEBUG   orderdesk.app: cart quote lines=1 subtotal=2365.50 cache_hits=15 cache_misses=42
+2026-12-01 00:02:38.211 DEBUG   orderdesk.app: cart quote lines=1 subtotal=1494.00 cache_hits=16 cache_misses=42
+2026-12-01 00:02:38.545 DEBUG   orderdesk.app: cart quote lines=2 subtotal=3144.00 cache_hits=17 cache_misses=43
+2026-12-01 00:02:38.622 DEBUG   orderdesk.app: cart quote lines=3 subtotal=39279.50 cache_hits=19 cache_misses=44
+2026-12-01 00:02:38.622 WARNING orderdesk.notifications: email attempt 1 failed to=c-1163@mail.example subject='Your order 17 has shipped' error=smtp relay timeout after 10s
+2026-12-01 00:02:38.622 WARNING orderdesk.notifications: email attempt 2 failed to=c-1163@mail.example subject='Your order 17 has shipped' error=smtp relay timeout after 10s
+2026-12-01 00:02:38.622 ERROR   orderdesk.notifications: email dropped to=c-1163@mail.example subject='Your order 17 has shipped' after 2 attempts
+2026-12-01 00:02:38.955 DEBUG   orderdesk.app: cart quote lines=2 subtotal=12135.00 cache_hits=21 cache_misses=44
+2026-12-01 00:02:39.214 DEBUG   orderdesk.app: cart quote lines=2 subtotal=9789.00 cache_hits=22 cache_misses=45
+2026-12-01 00:02:39.570 DEBUG   orderdesk.app: cart quote lines=1 subtotal=3995.00 cache_hits=23 cache_misses=45
+2026-12-01 00:02:39.779 DEBUG   orderdesk.app: cart quote lines=1 subtotal=6392.00 cache_hits=24 cache_misses=45
+2026-12-01 00:02:40.147 DEBUG   orderdesk.app: cart quote lines=3 subtotal=62929.15 cache_hits=26 cache_misses=46
+2026-12-01 00:02:40.529 DEBUG   orderdesk.app: cart quote lines=1 subtotal=249.00 cache_hits=26 cache_misses=47
+2026-12-01 00:02:40.589 DEBUG   orderdesk.app: cart quote lines=2 subtotal=14085.50 cache_hits=28 cache_misses=47
+2026-12-01 00:02:40.666 DEBUG   orderdesk.app: cart quote lines=2 subtotal=35535.50 cache_hits=30 cache_misses=47
+2026-12-01 00:02:41.020 DEBUG   orderdesk.app: cart quote lines=1 subtotal=1245.00 cache_hits=31 cache_misses=47
+2026-12-01 00:02:41.504 DEBUG   orderdesk.app: cart quote lines=1 subtotal=1899.00 cache_hits=32 cache_misses=47
+2026-12-01 00:02:41.667 DEBUG   orderdesk.app: cart quote lines=3 subtotal=15588.00 cache_hits=35 cache_misses=47
+2026-12-01 00:02:41.922 DEBUG   orderdesk.app: cart quote lines=3 subtotal=30030.50 cache_hits=38 cache_misses=47
+2026-12-01 00:02:42.239 DEBUG   orderdesk.app: cart quote lines=3 subtotal=46432.55 cache_hits=41 cache_misses=47
+2026-12-01 00:02:42.433 DEBUG   orderdesk.app: cart quote lines=2 subtotal=21584.00 cache_hits=43 cache_misses=47
+2026-12-01 00:02:42.647 DEBUG   orderdesk.app: cart quote lines=2 subtotal=12691.00 cache_hits=44 cache_misses=48
+2026-12-01 00:02:42.838 DEBUG   orderdesk.app: cart quote lines=1 subtotal=5593.00 cache_hits=44 cache_misses=49
+2026-12-01 00:02:43.054 DEBUG   orderdesk.app: cart quote lines=1 subtotal=1598.00 cache_hits=45 cache_misses=49
+2026-12-01 00:02:43.372 DEBUG   orderdesk.app: cart quote lines=1 subtotal=24493.00 cache_hits=45 cache_misses=50
+2026-12-01 00:02:43.557 DEBUG   orderdesk.app: cart quote lines=3 subtotal=47448.50 cache_hits=47 cache_misses=51
+2026-12-01 00:02:43.777 DEBUG   orderdesk.app: cart quote lines=2 subtotal=29984.00 cache_hits=48 cache_misses=52
+2026-12-01 00:02:44.174 DEBUG   orderdesk.app: cart quote lines=1 subtotal=17495.00 cache_hits=49 cache_misses=52
+2026-12-01 00:02:44.236 DEBUG   orderdesk.app: cart quote lines=2 subtotal=44160.55 cache_hits=50 cache_misses=53
+2026-12-01 00:02:44.542 DEBUG   orderdesk.app: cart quote lines=2 subtotal=7242.00 cache_hits=52 cache_misses=53
+2026-12-01 00:02:44.923 DEBUG   orderdesk.app: cart quote lines=1 subtotal=6495.00 cache_hits=53 cache_misses=53
+2026-12-01 00:02:45.113 DEBUG   orderdesk.app: cart quote lines=3 subtotal=23490.00 cache_hits=55 cache_misses=54
+2026-12-01 00:02:45.263 DEBUG   orderdesk.app: cart quote lines=2 subtotal=5445.00 cache_hits=57 cache_misses=54
+2026-12-01 00:02:45.675 DEBUG   orderdesk.app: cart quote lines=2 subtotal=20799.60 cache_hits=59 cache_misses=54
+2026-12-01 00:02:45.832 DEBUG   orderdesk.app: cart quote lines=2 subtotal=43059.55 cache_hits=61 cache_misses=54
+2026-12-01 00:02:45.966 DEBUG   orderdesk.app: cart quote lines=1 subtotal=13996.00 cache_hits=62 cache_misses=54
+2026-12-01 00:02:46.212 DEBUG   orderdesk.app: cart quote lines=2 subtotal=23592.00 cache_hits=64 cache_misses=54
+2026-12-01 00:02:46.576 DEBUG   orderdesk.app: cart quote lines=2 subtotal=8695.00 cache_hits=66 cache_misses=54
+2026-12-01 00:02:46.672 DEBUG   orderdesk.app: cart quote lines=3 subtotal=12895.05 cache_hits=69 cache_misses=54
+2026-12-01 00:02:46.867 DEBUG   orderdesk.app: cart quote lines=2 subtotal=9537.00 cache_hits=71 cache_misses=54
+2026-12-01 00:02:47.067 DEBUG   orderdesk.app: cart quote lines=1 subtotal=5697.00 cache_hits=72 cache_misses=54
+2026-12-01 00:02:47.492 DEBUG   orderdesk.app: cart quote lines=3 subtotal=31283.00 cache_hits=75 cache_misses=54
+2026-12-01 00:02:47.740 DEBUG   orderdesk.app: cart quote lines=2 subtotal=27489.00 cache_hits=77 cache_misses=54
+2026-12-01 00:02:48.175 DEBUG   orderdesk.app: cart quote lines=2 subtotal=7834.00 cache_hits=78 cache_misses=55
+2026-12-01 00:02:48.301 DEBUG   orderdesk.app: cart quote lines=1 subtotal=6392.00 cache_hits=79 cache_misses=55
+2026-12-01 00:02:48.502 DEBUG   orderdesk.app: cart quote lines=3 subtotal=23486.55 cache_hits=82 cache_misses=55
+2026-12-01 00:02:48.845 DEBUG   orderdesk.app: cart quote lines=3 subtotal=21441.55 cache_hits=85 cache_misses=55
+2026-12-01 00:02:49.293 DEBUG   orderdesk.app: cart quote lines=3 subtotal=56574.60 cache_hits=88 cache_misses=55
+2026-12-01 00:02:49.546 DEBUG   orderdesk.app: cart quote lines=2 subtotal=8892.00 cache_hits=90 cache_misses=55
+2026-12-01 00:02:49.697 DEBUG   orderdesk.app: cart quote lines=3 subtotal=41685.60 cache_hits=93 cache_misses=55
+2026-12-01 00:02:49.802 DEBUG   orderdesk.app: cart quote lines=3 subtotal=22753.50 cache_hits=96 cache_misses=55
+2026-12-01 00:02:50.090 DEBUG   orderdesk.app: cart quote lines=3 subtotal=25384.00 cache_hits=99 cache_misses=55
+2026-12-01 00:02:50.226 DEBUG   orderdesk.app: cart quote lines=1 subtotal=3798.00 cache_hits=100 cache_misses=55
+2026-12-01 00:02:50.639 DEBUG   orderdesk.app: cart quote lines=1 subtotal=9108.60 cache_hits=101 cache_misses=55
+2026-12-01 00:02:51.066 DEBUG   orderdesk.app: cart quote lines=2 subtotal=20040.55 cache_hits=103 cache_misses=55
+2026-12-01 00:02:51.199 DEBUG   orderdesk.app: cart quote lines=1 subtotal=7590.50 cache_hits=104 cache_misses=55
+2026-12-01 00:02:51.374 DEBUG   orderdesk.app: cart quote lines=1 subtotal=1598.00 cache_hits=105 cache_misses=55
+2026-12-01 00:02:51.788 DEBUG   orderdesk.app: cart quote lines=1 subtotal=996.00 cache_hits=106 cache_misses=55
+2026-12-01 00:02:53.731 DEBUG   orderdesk.inventory: released sku=SKU-HUB qty=4 available=729
+2026-12-01 00:02:53.731 DEBUG   orderdesk.inventory: released sku=SKU-STAND qty=4 available=731
+2026-12-01 00:02:53.731 INFO    orderdesk.orders: order cancelled order_id=12 customer=C-1054
+2026-12-01 00:02:56.160 DEBUG   orderdesk.inventory: released sku=SKU-STAND qty=3 available=734
+2026-12-01 00:02:56.160 DEBUG   orderdesk.inventory: released sku=SKU-MOUSE qty=4 available=722
+2026-12-01 00:02:56.160 INFO    orderdesk.orders: order cancelled order_id=47 customer=C-1170
+2026-12-01 00:02:56.365 DEBUG   orderdesk.app: cart quote lines=2 subtotal=10338.00 cache_hits=108 cache_misses=55
+2026-12-01 00:02:56.473 DEBUG   orderdesk.app: cart quote lines=2 subtotal=7994.00 cache_hits=109 cache_misses=56
+2026-12-01 00:02:56.655 DEBUG   orderdesk.app: cart quote lines=3 subtotal=6798.05 cache_hits=112 cache_misses=56
+2026-12-01 00:02:57.062 DEBUG   orderdesk.app: cart quote lines=3 subtotal=46527.00 cache_hits=114 cache_misses=57
+2026-12-01 00:02:57.234 DEBUG   orderdesk.app: cart quote lines=2 subtotal=30087.00 cache_hits=116 cache_misses=57
+2026-12-01 00:02:57.440 DEBUG   orderdesk.app: cart quote lines=1 subtotal=6998.00 cache_hits=117 cache_misses=57
+2026-12-01 00:02:57.678 DEBUG   orderdesk.app: cart quote lines=1 subtotal=249.00 cache_hits=118 cache_misses=57
+2026-12-01 00:02:57.916 DEBUG   orderdesk.app: cart quote lines=3 subtotal=47046.60 cache_hits=120 cache_misses=58
+2026-12-01 00:02:58.151 DEBUG   orderdesk.app: cart quote lines=2 subtotal=30000.60 cache_hits=122 cache_misses=58
+2026-12-01 00:02:58.615 DEBUG   orderdesk.app: cart quote lines=1 subtotal=5593.00 cache_hits=123 cache_misses=58
+2026-12-01 00:02:58.735 DEBUG   orderdesk.app: cart quote lines=3 subtotal=36939.60 cache_hits=125 cache_misses=59
+2026-12-01 00:02:58.787 DEBUG   orderdesk.app: cart quote lines=1 subtotal=7191.00 cache_hits=126 cache_misses=59
+2026-12-01 00:02:59.262 DEBUG   orderdesk.app: cart quote lines=2 subtotal=25834.50 cache_hits=128 cache_misses=59
+2026-12-01 00:02:59.708 DEBUG   orderdesk.app: cart quote lines=2 subtotal=12246.55 cache_hits=130 cache_misses=59
+2026-12-01 00:03:00.202 DEBUG   orderdesk.app: cart quote lines=2 subtotal=26734.00 cache_hits=132 cache_misses=59
+2026-12-01 00:03:00.447 DEBUG   orderdesk.app: cart quote lines=3 subtotal=52082.55 cache_hits=135 cache_misses=59
+2026-12-01 00:03:00.925 DEBUG   orderdesk.app: cart quote lines=2 subtotal=4696.00 cache_hits=137 cache_misses=59
+2026-12-01 00:03:01.392 DEBUG   orderdesk.app: cart quote lines=3 subtotal=29528.00 cache_hits=140 cache_misses=59
+2026-12-01 00:03:01.542 DEBUG   orderdesk.app: cart quote lines=2 subtotal=13823.55 cache_hits=142 cache_misses=59
+2026-12-01 00:03:01.928 DEBUG   orderdesk.app: cart quote lines=1 subtotal=2598.00 cache_hits=143 cache_misses=59
+2026-12-01 00:03:02.354 DEBUG   orderdesk.app: cart quote lines=2 subtotal=39632.50 cache_hits=145 cache_misses=59
+2026-12-01 00:03:02.703 DEBUG   orderdesk.app: cart quote lines=2 subtotal=22986.00 cache_hits=147 cache_misses=59
+2026-12-01 00:03:02.986 DEBUG   orderdesk.app: cart quote lines=2 subtotal=43785.60 cache_hits=149 cache_misses=59
+2026-12-01 00:03:02.986 WARNING orderdesk.notifications: email attempt 1 failed to=c-1047@mail.example subject='Your order 89 has shipped' error=smtp relay timeout after 10s
+2026-12-01 00:03:03.166 DEBUG   orderdesk.app: cart quote lines=1 subtotal=21648.60 cache_hits=150 cache_misses=59
+2026-12-01 00:03:03.370 DEBUG   orderdesk.app: cart quote lines=1 subtotal=3798.00 cache_hits=151 cache_misses=59
+2026-12-01 00:03:03.522 DEBUG   orderdesk.app: cart quote lines=1 subtotal=7590.50 cache_hits=152 cache_misses=59
+2026-12-01 00:03:03.603 DEBUG   orderdesk.app: cart quote lines=1 subtotal=21648.60 cache_hits=153 cache_misses=59
+2026-12-01 00:03:03.918 DEBUG   orderdesk.app: cart quote lines=2 subtotal=11191.00 cache_hits=155 cache_misses=59
+2026-12-01 00:03:04.097 DEBUG   orderdesk.app: cart quote lines=1 subtotal=18040.50 cache_hits=156 cache_misses=59
+2026-12-01 00:03:04.511 DEBUG   orderdesk.app: cart quote lines=3 subtotal=44627.05 cache_hits=159 cache_misses=59
+2026-12-01 00:03:04.582 DEBUG   orderdesk.app: cart quote lines=3 subtotal=19484.00 cache_hits=162 cache_misses=59
+2026-12-01 00:03:05.038 DEBUG   orderdesk.app: cart quote lines=2 subtotal=24432.50 cache_hits=164 cache_misses=59
+2026-12-01 00:03:05.400 DEBUG   orderdesk.app: cart quote lines=2 subtotal=28937.55 cache_hits=166 cache_misses=59
+2026-12-01 00:03:05.866 DEBUG   orderdesk.app: cart quote lines=2 subtotal=26587.00 cache_hits=168 cache_misses=59
+2026-12-01 00:03:06.320 DEBUG   orderdesk.app: cart quote lines=2 subtotal=31087.00 cache_hits=170 cache_misses=59
+2026-12-01 00:03:06.774 DEBUG   orderdesk.app: cart quote lines=1 subtotal=11691.00 cache_hits=171 cache_misses=59
+2026-12-01 00:03:07.084 DEBUG   orderdesk.app: cart quote lines=2 subtotal=1797.00 cache_hits=173 cache_misses=59
+2026-12-01 00:03:07.140 DEBUG   orderdesk.app: cart quote lines=2 subtotal=23633.50 cache_hits=175 cache_misses=59
+2026-12-01 00:03:07.525 DEBUG   orderdesk.app: cart quote lines=2 subtotal=5292.00 cache_hits=177 cache_misses=59
+2026-12-01 00:03:07.653 DEBUG   orderdesk.app: cart quote lines=2 subtotal=8431.60 cache_hits=179 cache_misses=59
+2026-12-01 00:03:07.653 WARNING orderdesk.notifications: email attempt 1 failed to=c-1095@mail.example subject='Your order 14 has shipped' error=smtp relay timeout after 10s
+2026-12-01 00:03:07.838 DEBUG   orderdesk.app: cart quote lines=1 subtotal=7794.00 cache_hits=180 cache_misses=59
+2026-12-01 00:03:08.186 DEBUG   orderdesk.app: cart quote lines=1 subtotal=13574.55 cache_hits=181 cache_misses=59
+2026-12-01 00:03:08.472 DEBUG   orderdesk.app: cart quote lines=2 subtotal=18242.00 cache_hits=183 cache_misses=59
+2026-12-01 00:03:08.708 DEBUG   orderdesk.app: cart quote lines=2 subtotal=13099.05 cache_hits=185 cache_misses=59
+2026-12-01 00:03:09.181 DEBUG   orderdesk.app: cart quote lines=2 subtotal=6340.00 cache_hits=187 cache_misses=59
+2026-12-01 00:03:09.506 DEBUG   orderdesk.app: cart quote lines=2 subtotal=16590.00 cache_hits=188 cache_misses=60
+2026-12-01 00:03:09.710 DEBUG   orderdesk.app: cart quote lines=1 subtotal=1899.00 cache_hits=189 cache_misses=60
+2026-12-01 00:03:09.874 DEBUG   orderdesk.app: cart quote lines=2 subtotal=41590.05 cache_hits=191 cache_misses=60
+2026-12-01 00:03:10.311 DEBUG   orderdesk.app: cart quote lines=3 subtotal=19985.00 cache_hits=194 cache_misses=60
+2026-12-01 00:03:10.576 DEBUG   orderdesk.app: cart quote lines=2 subtotal=8586.50 cache_hits=196 cache_misses=60
+2026-12-01 00:03:10.978 DEBUG   orderdesk.app: cart quote lines=2 subtotal=4395.00 cache_hits=198 cache_misses=60
+2026-12-01 00:03:11.186 DEBUG   orderdesk.app: cart quote lines=2 subtotal=11710.65 cache_hits=200 cache_misses=60
+2026-12-01 00:03:11.325 DEBUG   orderdesk.app: cart quote lines=1 subtotal=2598.00 cache_hits=201 cache_misses=60
+2026-12-01 00:03:11.616 DEBUG   orderdesk.app: cart quote lines=3 subtotal=13037.00 cache_hits=204 cache_misses=60
+2026-12-01 00:03:12.033 DEBUG   orderdesk.app: cart quote lines=2 subtotal=4246.00 cache_hits=206 cache_misses=60
+2026-12-01 00:03:12.160 DEBUG   orderdesk.app: cart quote lines=3 subtotal=13595.05 cache_hits=209 cache_misses=60
+2026-12-01 00:03:12.567 DEBUG   orderdesk.app: cart quote lines=3 subtotal=7990.00 cache_hits=212 cache_misses=60
+2026-12-01 00:03:13.032 DEBUG   orderdesk.app: cart quote lines=2 subtotal=7585.00 cache_hits=214 cache_misses=60
+2026-12-01 00:03:13.444 DEBUG   orderdesk.app: cart quote lines=1 subtotal=6495.00 cache_hits=215 cache_misses=60
+2026-12-01 00:03:13.865 DEBUG   orderdesk.app: cart quote lines=1 subtotal=17495.00 cache_hits=216 cache_misses=60
+2026-12-01 00:03:13.918 DEBUG   orderdesk.app: cart quote lines=1 subtotal=249.00 cache_hits=217 cache_misses=60
+2026-12-01 00:03:14.251 DEBUG   orderdesk.app: cart quote lines=2 subtotal=4939.00 cache_hits=219 cache_misses=60
+2026-12-01 00:03:14.689 DEBUG   orderdesk.app: cart quote lines=3 subtotal=37380.50 cache_hits=222 cache_misses=60
+2026-12-01 00:03:14.762 DEBUG   orderdesk.app: cart quote lines=1 subtotal=5697.00 cache_hits=223 cache_misses=60
+2026-12-01 00:03:14.934 DEBUG   orderdesk.app: cart quote lines=3 subtotal=32382.50 cache_hits=226 cache_misses=60
+2026-12-01 00:03:15.105 DEBUG   orderdesk.app: cart quote lines=2 subtotal=34487.00 cache_hits=228 cache_misses=60
+2026-12-01 00:03:15.392 DEBUG   orderdesk.app: cart quote lines=2 subtotal=4436.60 cache_hits=230 cache_misses=60
+2026-12-01 00:03:15.632 DEBUG   orderdesk.app: cart quote lines=2 subtotal=15895.00 cache_hits=232 cache_misses=60
+2026-12-01 00:03:15.895 DEBUG   orderdesk.app: cart quote lines=3 subtotal=32581.00 cache_hits=235 cache_misses=60
+2026-12-01 00:03:16.295 DEBUG   orderdesk.app: cart quote lines=1 subtotal=7191.00 cache_hits=236 cache_misses=60
+2026-12-01 00:03:16.345 DEBUG   orderdesk.app: cart quote lines=2 subtotal=14588.50 cache_hits=238 cache_misses=60
+2026-12-01 00:03:16.420 DEBUG   orderdesk.app: cart quote lines=3 subtotal=29287.00 cache_hits=241 cache_misses=60
+2026-12-01 00:03:16.527 DEBUG   orderdesk.app: cart quote lines=3 subtotal=42780.00 cache_hits=244 cache_misses=60
+2026-12-01 00:03:16.633 DEBUG   orderdesk.app: cart quote lines=2 subtotal=38805.55 cache_hits=246 cache_misses=60
+2026-12-01 00:03:16.714 DEBUG   orderdesk.app: cart quote lines=2 subtotal=15485.00 cache_hits=248 cache_misses=60
+2026-12-01 00:03:17.203 DEBUG   orderdesk.app: cart quote lines=1 subtotal=7191.00 cache_hits=249 cache_misses=60
+2026-12-01 00:03:17.637 DEBUG   orderdesk.app: cart quote lines=3 subtotal=20685.05 cache_hits=252 cache_misses=60
+2026-12-01 00:03:17.637 INFO    orderdesk.app: service restart: reloading order store
+2026-12-01 00:03:17.941 INFO    orderdesk.orders: placing order customer=C-1166 lines=[('SKU-MOUSE', 3)] coupon=WELCOME10
+2026-12-01 00:03:17.941 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=3 available=719
+2026-12-01 00:03:17.941 DEBUG   orderdesk.pricing: priced subtotal=2397.00 discount=239.70 tax=388.31 total=2545.61
+2026-12-01 00:03:17.941 DEBUG   orderdesk.storage: saved order_id=90
+2026-12-01 00:03:17.941 INFO    orderdesk.orders: order placed order_id=90 customer=C-1166 total=2545.61
+2026-12-01 00:03:19.472 INFO    orderdesk.orders: placing order customer=C-1072 lines=[('SKU-HUB', 4)] coupon=WELCOME10
+2026-12-01 00:03:19.472 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=4 available=725
+2026-12-01 00:03:19.472 DEBUG   orderdesk.pricing: priced subtotal=5196.00 discount=519.60 tax=841.75 total=5518.15
+2026-12-01 00:03:19.472 DEBUG   orderdesk.storage: saved order_id=91
+2026-12-01 00:03:19.472 INFO    orderdesk.orders: order placed order_id=91 customer=C-1072 total=5518.15
+2026-12-01 00:03:20.454 INFO    orderdesk.orders: placing order customer=C-1132 lines=[('SKU-HUB', 4)] coupon=None
+2026-12-01 00:03:20.454 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=4 available=721
+2026-12-01 00:03:20.454 DEBUG   orderdesk.pricing: priced subtotal=5196.00 discount=0.00 tax=935.28 total=6131.28
+2026-12-01 00:03:20.454 DEBUG   orderdesk.storage: saved order_id=92
+2026-12-01 00:03:20.454 INFO    orderdesk.orders: order placed order_id=92 customer=C-1132 total=6131.28
+2026-12-01 00:03:21.432 INFO    orderdesk.orders: placing order customer=C-1142 lines=[('SKU-USB-C', 4), ('SKU-HUB', 3)] coupon=None
+2026-12-01 00:03:21.432 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=4 available=1901
+2026-12-01 00:03:21.432 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=3 available=718
+2026-12-01 00:03:21.432 DEBUG   orderdesk.pricing: priced subtotal=4893.00 discount=0.00 tax=880.74 total=5773.74
+2026-12-01 00:03:21.432 DEBUG   orderdesk.storage: saved order_id=93
+2026-12-01 00:03:21.432 INFO    orderdesk.orders: order placed order_id=93 customer=C-1142 total=5773.74
+2026-12-01 00:03:22.519 INFO    orderdesk.orders: placing order customer=C-1072 lines=[('SKU-USB-C', 1)] coupon=None
+2026-12-01 00:03:22.519 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=1 available=1900
+2026-12-01 00:03:22.519 DEBUG   orderdesk.pricing: priced subtotal=249.00 discount=0.00 tax=44.82 total=293.82
+2026-12-01 00:03:22.519 DEBUG   orderdesk.storage: saved order_id=94
+2026-12-01 00:03:22.519 INFO    orderdesk.orders: order placed order_id=94 customer=C-1072 total=293.82
+2026-12-01 00:03:24.477 INFO    orderdesk.orders: placing order customer=C-1167 lines=[('SKU-USB-C', 3)] coupon=None
+2026-12-01 00:03:24.477 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=3 available=1897
+2026-12-01 00:03:24.477 DEBUG   orderdesk.pricing: priced subtotal=747.00 discount=0.00 tax=134.46 total=881.46
+2026-12-01 00:03:24.477 DEBUG   orderdesk.storage: saved order_id=95
+2026-12-01 00:03:24.477 INFO    orderdesk.orders: order placed order_id=95 customer=C-1167 total=881.46
+2026-12-01 00:03:26.258 INFO    orderdesk.orders: placing order customer=C-1090 lines=[('SKU-MOUSE', 3), ('SKU-HUB', 3)] coupon=None
+2026-12-01 00:03:26.258 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=3 available=716
+2026-12-01 00:03:26.258 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=3 available=715
+2026-12-01 00:03:26.258 DEBUG   orderdesk.pricing: priced subtotal=6294.00 discount=0.00 tax=1132.92 total=7426.92
+2026-12-01 00:03:26.258 DEBUG   orderdesk.storage: saved order_id=96
+2026-12-01 00:03:26.258 INFO    orderdesk.orders: order placed order_id=96 customer=C-1090 total=7426.92
+2026-12-01 00:03:27.372 INFO    orderdesk.orders: placing order customer=C-1093 lines=[('SKU-STAND', 2), ('SKU-MOUSE', 1)] coupon=None
+2026-12-01 00:03:27.372 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=2 available=732
+2026-12-01 00:03:27.372 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=1 available=715
+2026-12-01 00:03:27.372 DEBUG   orderdesk.pricing: priced subtotal=4597.00 discount=0.00 tax=827.46 total=5424.46
+2026-12-01 00:03:27.372 DEBUG   orderdesk.storage: saved order_id=97
+2026-12-01 00:03:27.372 INFO    orderdesk.orders: order placed order_id=97 customer=C-1093 total=5424.46
+2026-12-01 00:03:27.986 INFO    orderdesk.orders: placing order customer=C-1030 lines=[('SKU-USB-C', 2)] coupon=None
+2026-12-01 00:03:27.986 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=2 available=1895
+2026-12-01 00:03:27.986 DEBUG   orderdesk.pricing: priced subtotal=498.00 discount=0.00 tax=89.64 total=587.64
+2026-12-01 00:03:27.986 DEBUG   orderdesk.storage: saved order_id=98
+2026-12-01 00:03:27.986 INFO    orderdesk.orders: order placed order_id=98 customer=C-1030 total=587.64
+2026-12-01 00:03:29.006 INFO    orderdesk.orders: placing order customer=C-1051 lines=[('SKU-USB-C', 4), ('SKU-STAND', 3)] coupon=None
+2026-12-01 00:03:29.006 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=4 available=1891
+2026-12-01 00:03:29.006 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=3 available=729
+2026-12-01 00:03:29.006 DEBUG   orderdesk.pricing: priced subtotal=6693.00 discount=0.00 tax=1204.74 total=7897.74
+2026-12-01 00:03:29.006 DEBUG   orderdesk.storage: saved order_id=99
+2026-12-01 00:03:29.006 INFO    orderdesk.orders: order placed order_id=99 customer=C-1051 total=7897.74
+2026-12-01 00:03:29.421 INFO    orderdesk.orders: placing order customer=C-1121 lines=[('SKU-STAND', 4)] coupon=FEST20
+2026-12-01 00:03:29.421 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=4 available=725
+2026-12-01 00:03:29.421 DEBUG   orderdesk.pricing: priced subtotal=7596.00 discount=1519.20 tax=1093.82 total=7170.62
+2026-12-01 00:03:29.421 DEBUG   orderdesk.storage: saved order_id=100
+2026-12-01 00:03:29.421 INFO    orderdesk.orders: order placed order_id=100 customer=C-1121 total=7170.62
+2026-12-01 00:03:31.109 INFO    orderdesk.orders: placing order customer=C-1123 lines=[('SKU-STAND', 4), ('SKU-MOUSE', 1)] coupon=None
+2026-12-01 00:03:31.109 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=4 available=721
+2026-12-01 00:03:31.109 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=1 available=714
+2026-12-01 00:03:31.109 DEBUG   orderdesk.pricing: priced subtotal=8395.00 discount=0.00 tax=1511.10 total=9906.10
+2026-12-01 00:03:31.109 DEBUG   orderdesk.storage: saved order_id=101
+2026-12-01 00:03:31.109 INFO    orderdesk.orders: order placed order_id=101 customer=C-1123 total=9906.10
+2026-12-01 00:03:33.272 INFO    orderdesk.orders: placing order customer=C-1138 lines=[('SKU-STAND', 1), ('SKU-MOUSE', 2)] coupon=None
+2026-12-01 00:03:33.272 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=1 available=720
+2026-12-01 00:03:33.272 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=2 available=712
+2026-12-01 00:03:33.272 DEBUG   orderdesk.pricing: priced subtotal=3497.00 discount=0.00 tax=629.46 total=4126.46
+2026-12-01 00:03:33.272 DEBUG   orderdesk.storage: saved order_id=102
+2026-12-01 00:03:33.272 INFO    orderdesk.orders: order placed order_id=102 customer=C-1138 total=4126.46
+2026-12-01 00:03:34.443 INFO    orderdesk.orders: placing order customer=C-1123 lines=[('SKU-HUB', 2), ('SKU-STAND', 4)] coupon=FEST20
+2026-12-01 00:03:34.443 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=2 available=713
+2026-12-01 00:03:34.443 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=4 available=716
+2026-12-01 00:03:34.443 DEBUG   orderdesk.pricing: priced subtotal=10194.00 discount=2038.80 tax=1467.94 total=9623.14
+2026-12-01 00:03:34.443 DEBUG   orderdesk.storage: saved order_id=103
+2026-12-01 00:03:34.443 INFO    orderdesk.orders: order placed order_id=103 customer=C-1123 total=9623.14
+2026-12-01 00:03:34.729 INFO    orderdesk.orders: placing order customer=C-1071 lines=[('SKU-USB-C', 3)] coupon=WELCOME10
+2026-12-01 00:03:34.729 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=3 available=1888
+2026-12-01 00:03:34.729 DEBUG   orderdesk.pricing: priced subtotal=747.00 discount=74.70 tax=121.01 total=793.31
+2026-12-01 00:03:34.729 DEBUG   orderdesk.storage: saved order_id=104
+2026-12-01 00:03:34.729 INFO    orderdesk.orders: order placed order_id=104 customer=C-1071 total=793.31
+2026-12-01 00:03:35.306 INFO    orderdesk.orders: placing order customer=C-1005 lines=[('SKU-STAND', 4), ('SKU-MOUSE', 4)] coupon=WELCOME10
+2026-12-01 00:03:35.306 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=4 available=712
+2026-12-01 00:03:35.306 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=4 available=708
+2026-12-01 00:03:35.306 DEBUG   orderdesk.pricing: priced subtotal=10792.00 discount=1079.20 tax=1748.30 total=11461.10
+2026-12-01 00:03:35.306 DEBUG   orderdesk.storage: saved order_id=105
+2026-12-01 00:03:35.306 INFO    orderdesk.orders: order placed order_id=105 customer=C-1005 total=11461.10
+2026-12-01 00:03:36.457 INFO    orderdesk.orders: placing order customer=C-1182 lines=[('SKU-HUB', 2), ('SKU-MOUSE', 1)] coupon=None
+2026-12-01 00:03:36.457 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=2 available=711
+2026-12-01 00:03:36.457 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=1 available=707
+2026-12-01 00:03:36.457 DEBUG   orderdesk.pricing: priced subtotal=3397.00 discount=0.00 tax=611.46 total=4008.46
+2026-12-01 00:03:36.457 DEBUG   orderdesk.storage: saved order_id=106
+2026-12-01 00:03:36.457 INFO    orderdesk.orders: order placed order_id=106 customer=C-1182 total=4008.46
+2026-12-01 00:03:38.290 INFO    orderdesk.orders: placing order customer=C-1111 lines=[('SKU-HUB', 2), ('SKU-STAND', 3)] coupon=WELCOME10
+2026-12-01 00:03:38.290 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=2 available=709
+2026-12-01 00:03:38.290 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=3 available=709
+2026-12-01 00:03:38.290 DEBUG   orderdesk.pricing: priced subtotal=8295.00 discount=829.50 tax=1343.79 total=8809.29
+2026-12-01 00:03:38.290 DEBUG   orderdesk.storage: saved order_id=107
+2026-12-01 00:03:38.290 INFO    orderdesk.orders: order placed order_id=107 customer=C-1111 total=8809.29
+2026-12-01 00:03:40.649 INFO    orderdesk.orders: placing order customer=C-1123 lines=[('SKU-HUB', 1), ('SKU-STAND', 1)] coupon=None
+2026-12-01 00:03:40.649 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=1 available=708
+2026-12-01 00:03:40.649 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=1 available=708
+2026-12-01 00:03:40.649 DEBUG   orderdesk.pricing: priced subtotal=3198.00 discount=0.00 tax=575.64 total=3773.64
+2026-12-01 00:03:40.649 DEBUG   orderdesk.storage: saved order_id=108
+2026-12-01 00:03:40.649 INFO    orderdesk.orders: order placed order_id=108 customer=C-1123 total=3773.64
+2026-12-01 00:03:41.821 INFO    orderdesk.orders: placing order customer=C-1030 lines=[('SKU-HUB', 1)] coupon=FEST20
+2026-12-01 00:03:41.821 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=1 available=707
+2026-12-01 00:03:41.821 DEBUG   orderdesk.pricing: priced subtotal=1299.00 discount=259.80 tax=187.06 total=1226.26
+2026-12-01 00:03:41.821 DEBUG   orderdesk.storage: saved order_id=109
+2026-12-01 00:03:41.821 INFO    orderdesk.orders: order placed order_id=109 customer=C-1030 total=1226.26
+2026-12-01 00:03:44.234 INFO    orderdesk.orders: placing order customer=C-1018 lines=[('SKU-MOUSE', 2)] coupon=FEST20
+2026-12-01 00:03:44.234 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=2 available=705
+2026-12-01 00:03:44.234 DEBUG   orderdesk.pricing: priced subtotal=1598.00 discount=319.60 tax=230.11 total=1508.51
+2026-12-01 00:03:44.234 DEBUG   orderdesk.storage: saved order_id=110
+2026-12-01 00:03:44.234 INFO    orderdesk.orders: order placed order_id=110 customer=C-1018 total=1508.51
+2026-12-01 00:03:46.122 INFO    orderdesk.orders: placing order customer=C-1174 lines=[('SKU-USB-C', 4)] coupon=FEST20
+2026-12-01 00:03:46.122 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=4 available=1884
+2026-12-01 00:03:46.122 DEBUG   orderdesk.pricing: priced subtotal=996.00 discount=199.20 tax=143.42 total=940.22
+2026-12-01 00:03:46.122 DEBUG   orderdesk.storage: saved order_id=111
+2026-12-01 00:03:46.122 INFO    orderdesk.orders: order placed order_id=111 customer=C-1174 total=940.22
+2026-12-01 00:03:47.445 INFO    orderdesk.orders: placing order customer=C-1035 lines=[('SKU-USB-C', 4), ('SKU-STAND', 1)] coupon=None
+2026-12-01 00:03:47.445 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=4 available=1880
+2026-12-01 00:03:47.445 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=1 available=707
+2026-12-01 00:03:47.445 DEBUG   orderdesk.pricing: priced subtotal=2895.00 discount=0.00 tax=521.10 total=3416.10
+2026-12-01 00:03:47.445 DEBUG   orderdesk.storage: saved order_id=112
+2026-12-01 00:03:47.445 INFO    orderdesk.orders: order placed order_id=112 customer=C-1035 total=3416.10
+2026-12-01 00:03:48.594 INFO    orderdesk.orders: placing order customer=C-1085 lines=[('SKU-USB-C', 2), ('SKU-STAND', 2)] coupon=None
+2026-12-01 00:03:48.594 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=2 available=1878
+2026-12-01 00:03:48.594 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=2 available=705
+2026-12-01 00:03:48.594 DEBUG   orderdesk.pricing: priced subtotal=4296.00 discount=0.00 tax=773.28 total=5069.28
+2026-12-01 00:03:48.594 DEBUG   orderdesk.storage: saved order_id=113
+2026-12-01 00:03:48.594 INFO    orderdesk.orders: order placed order_id=113 customer=C-1085 total=5069.28
+2026-12-01 00:03:50.107 INFO    orderdesk.orders: placing order customer=C-1193 lines=[('SKU-USB-C', 4), ('SKU-HUB', 3)] coupon=None
+2026-12-01 00:03:50.107 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=4 available=1874
+2026-12-01 00:03:50.107 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=3 available=704
+2026-12-01 00:03:50.107 DEBUG   orderdesk.pricing: priced subtotal=4893.00 discount=0.00 tax=880.74 total=5773.74
+2026-12-01 00:03:50.107 DEBUG   orderdesk.storage: saved order_id=114
+2026-12-01 00:03:50.107 INFO    orderdesk.orders: order placed order_id=114 customer=C-1193 total=5773.74
+2026-12-01 00:03:52.231 INFO    orderdesk.orders: placing order customer=C-1158 lines=[('SKU-USB-C', 4)] coupon=None
+2026-12-01 00:03:52.231 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=4 available=1870
+2026-12-01 00:03:52.231 DEBUG   orderdesk.pricing: priced subtotal=996.00 discount=0.00 tax=179.28 total=1175.28
+2026-12-01 00:03:52.231 DEBUG   orderdesk.storage: saved order_id=115
+2026-12-01 00:03:52.231 INFO    orderdesk.orders: order placed order_id=115 customer=C-1158 total=1175.28
+2026-12-01 00:03:53.521 INFO    orderdesk.orders: placing order customer=C-1086 lines=[('SKU-HUB', 2), ('SKU-STAND', 3)] coupon=None
+2026-12-01 00:03:53.521 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=2 available=702
+2026-12-01 00:03:53.521 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=3 available=702
+2026-12-01 00:03:53.521 DEBUG   orderdesk.pricing: priced subtotal=8295.00 discount=0.00 tax=1493.10 total=9788.10
+2026-12-01 00:03:53.521 DEBUG   orderdesk.storage: saved order_id=116
+2026-12-01 00:03:53.521 INFO    orderdesk.orders: order placed order_id=116 customer=C-1086 total=9788.10
+2026-12-01 00:03:55.619 INFO    orderdesk.orders: placing order customer=C-1135 lines=[('SKU-STAND', 3), ('SKU-MOUSE', 2)] coupon=None
+2026-12-01 00:03:55.619 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=3 available=699
+2026-12-01 00:03:55.619 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=2 available=703
+2026-12-01 00:03:55.619 DEBUG   orderdesk.pricing: priced subtotal=7295.00 discount=0.00 tax=1313.10 total=8608.10
+2026-12-01 00:03:55.619 DEBUG   orderdesk.storage: saved order_id=117
+2026-12-01 00:03:55.619 INFO    orderdesk.orders: order placed order_id=117 customer=C-1135 total=8608.10
+2026-12-01 00:03:57.028 INFO    orderdesk.orders: placing order customer=C-1044 lines=[('SKU-MOUSE', 3)] coupon=None
+2026-12-01 00:03:57.028 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=3 available=700
+2026-12-01 00:03:57.028 DEBUG   orderdesk.pricing: priced subtotal=2397.00 discount=0.00 tax=431.46 total=2828.46
+2026-12-01 00:03:57.028 DEBUG   orderdesk.storage: saved order_id=118
+2026-12-01 00:03:57.028 INFO    orderdesk.orders: order placed order_id=118 customer=C-1044 total=2828.46
+2026-12-01 00:03:57.801 INFO    orderdesk.orders: placing order customer=C-1082 lines=[('SKU-MOUSE', 4), ('SKU-USB-C', 4)] coupon=WELCOME10
+2026-12-01 00:03:57.801 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=4 available=696
+2026-12-01 00:03:57.801 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=4 available=1866
+2026-12-01 00:03:57.801 DEBUG   orderdesk.pricing: priced subtotal=4192.00 discount=419.20 tax=679.10 total=4451.90
+2026-12-01 00:03:57.801 DEBUG   orderdesk.storage: saved order_id=119
+2026-12-01 00:03:57.801 INFO    orderdesk.orders: order placed order_id=119 customer=C-1082 total=4451.90
+2026-12-01 00:03:59.432 INFO    orderdesk.orders: placing order customer=C-1020 lines=[('SKU-USB-C', 1)] coupon=None
+2026-12-01 00:03:59.432 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=1 available=1865
+2026-12-01 00:03:59.432 DEBUG   orderdesk.pricing: priced subtotal=249.00 discount=0.00 tax=44.82 total=293.82
+2026-12-01 00:03:59.432 DEBUG   orderdesk.storage: saved order_id=120
+2026-12-01 00:03:59.432 INFO    orderdesk.orders: order placed order_id=120 customer=C-1020 total=293.82
+2026-12-01 00:04:01.533 INFO    orderdesk.orders: placing order customer=C-1188 lines=[('SKU-HUB', 2)] coupon=None
+2026-12-01 00:04:01.533 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=2 available=700
+2026-12-01 00:04:01.533 DEBUG   orderdesk.pricing: priced subtotal=2598.00 discount=0.00 tax=467.64 total=3065.64
+2026-12-01 00:04:01.533 DEBUG   orderdesk.storage: saved order_id=121
+2026-12-01 00:04:01.533 INFO    orderdesk.orders: order placed order_id=121 customer=C-1188 total=3065.64
+2026-12-01 00:04:01.794 INFO    orderdesk.orders: placing order customer=C-1153 lines=[('SKU-MOUSE', 1), ('SKU-STAND', 4)] coupon=WELCOME10
+2026-12-01 00:04:01.794 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=1 available=695
+2026-12-01 00:04:01.794 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=4 available=695
+2026-12-01 00:04:01.794 DEBUG   orderdesk.pricing: priced subtotal=8395.00 discount=839.50 tax=1359.99 total=8915.49
+2026-12-01 00:04:01.794 DEBUG   orderdesk.storage: saved order_id=122
+2026-12-01 00:04:01.794 INFO    orderdesk.orders: order placed order_id=122 customer=C-1153 total=8915.49
+2026-12-01 00:04:03.097 INFO    orderdesk.orders: placing order customer=C-1073 lines=[('SKU-HUB', 3), ('SKU-STAND', 2)] coupon=None
+2026-12-01 00:04:03.097 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=3 available=697
+2026-12-01 00:04:03.097 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=2 available=693
+2026-12-01 00:04:03.097 DEBUG   orderdesk.pricing: priced subtotal=7695.00 discount=0.00 tax=1385.10 total=9080.10
+2026-12-01 00:04:03.097 DEBUG   orderdesk.storage: saved order_id=123
+2026-12-01 00:04:03.097 INFO    orderdesk.orders: order placed order_id=123 customer=C-1073 total=9080.10
+2026-12-01 00:04:04.404 INFO    orderdesk.orders: placing order customer=C-1021 lines=[('SKU-STAND', 1)] coupon=None
+2026-12-01 00:04:04.404 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=1 available=692
+2026-12-01 00:04:04.404 DEBUG   orderdesk.pricing: priced subtotal=1899.00 discount=0.00 tax=341.82 total=2240.82
+2026-12-01 00:04:04.404 DEBUG   orderdesk.storage: saved order_id=124
+2026-12-01 00:04:04.404 INFO    orderdesk.orders: order placed order_id=124 customer=C-1021 total=2240.82
+2026-12-01 00:04:07.049 INFO    orderdesk.orders: placing order customer=C-1061 lines=[('SKU-MOUSE', 4)] coupon=None
+2026-12-01 00:04:07.049 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=4 available=691
+2026-12-01 00:04:07.049 DEBUG   orderdesk.pricing: priced subtotal=3196.00 discount=0.00 tax=575.28 total=3771.28
+2026-12-01 00:04:07.049 DEBUG   orderdesk.storage: saved order_id=125
+2026-12-01 00:04:07.049 INFO    orderdesk.orders: order placed order_id=125 customer=C-1061 total=3771.28
+2026-12-01 00:04:09.861 INFO    orderdesk.orders: placing order customer=C-1157 lines=[('SKU-USB-C', 2), ('SKU-STAND', 2)] coupon=WELCOME10
+2026-12-01 00:04:09.861 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=2 available=1863
+2026-12-01 00:04:09.861 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=2 available=690
+2026-12-01 00:04:09.861 DEBUG   orderdesk.pricing: priced subtotal=4296.00 discount=429.60 tax=695.95 total=4562.35
+2026-12-01 00:04:09.861 DEBUG   orderdesk.storage: saved order_id=126
+2026-12-01 00:04:09.861 INFO    orderdesk.orders: order placed order_id=126 customer=C-1157 total=4562.35
+2026-12-01 00:04:11.015 INFO    orderdesk.orders: placing order customer=C-1110 lines=[('SKU-STAND', 2)] coupon=None
+2026-12-01 00:04:11.015 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=2 available=688
+2026-12-01 00:04:11.015 DEBUG   orderdesk.pricing: priced subtotal=3798.00 discount=0.00 tax=683.64 total=4481.64
+2026-12-01 00:04:11.015 DEBUG   orderdesk.storage: saved order_id=127
+2026-12-01 00:04:11.015 INFO    orderdesk.orders: order placed order_id=127 customer=C-1110 total=4481.64
+2026-12-01 00:04:13.714 INFO    orderdesk.orders: placing order customer=C-1060 lines=[('SKU-HUB', 4), ('SKU-STAND', 3)] coupon=WELCOME10
+2026-12-01 00:04:13.714 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=4 available=693
+2026-12-01 00:04:13.714 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=3 available=685
+2026-12-01 00:04:13.714 DEBUG   orderdesk.pricing: priced subtotal=10893.00 discount=1089.30 tax=1764.67 total=11568.37
+2026-12-01 00:04:13.714 DEBUG   orderdesk.storage: saved order_id=128
+2026-12-01 00:04:13.714 INFO    orderdesk.orders: order placed order_id=128 customer=C-1060 total=11568.37
+2026-12-01 00:04:16.097 INFO    orderdesk.orders: placing order customer=C-1196 lines=[('SKU-STAND', 4), ('SKU-MOUSE', 1)] coupon=None
+2026-12-01 00:04:16.097 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=4 available=681
+2026-12-01 00:04:16.097 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=1 available=690
+2026-12-01 00:04:16.097 DEBUG   orderdesk.pricing: priced subtotal=8395.00 discount=0.00 tax=1511.10 total=9906.10
+2026-12-01 00:04:16.097 DEBUG   orderdesk.storage: saved order_id=129
+2026-12-01 00:04:16.097 INFO    orderdesk.orders: order placed order_id=129 customer=C-1196 total=9906.10
+2026-12-01 00:04:16.921 INFO    orderdesk.orders: placing order customer=C-4520 lines=[('SKU-STAND', 1)] coupon=None
+2026-12-01 00:04:16.921 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=1 available=680
+2026-12-01 00:04:16.921 DEBUG   orderdesk.pricing: priced subtotal=1899.00 discount=0.00 tax=341.82 total=2240.82
+2026-12-01 00:04:16.921 DEBUG   orderdesk.storage: saved order_id=130
+2026-12-01 00:04:16.921 INFO    orderdesk.orders: order placed order_id=130 customer=C-4520 total=2240.82
+2026-12-01 00:04:16.921 INFO    orderdesk.app: receipt emailed order_id=130 customer=C-4520 total=2240.82
+2026-12-01 00:04:18.340 INFO    orderdesk.orders: placing order customer=C-1016 lines=[('SKU-USB-C', 1), ('SKU-STAND', 4)] coupon=None
+2026-12-01 00:04:18.340 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=1 available=1862
+2026-12-01 00:04:18.340 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=4 available=676
+2026-12-01 00:04:18.340 DEBUG   orderdesk.pricing: priced subtotal=7845.00 discount=0.00 tax=1412.10 total=9257.10
+2026-12-01 00:04:18.340 DEBUG   orderdesk.storage: saved order_id=131
+2026-12-01 00:04:18.340 INFO    orderdesk.orders: order placed order_id=131 customer=C-1016 total=9257.10
+2026-12-01 00:04:18.753 INFO    orderdesk.orders: placing order customer=C-1070 lines=[('SKU-HUB', 1), ('SKU-MOUSE', 2)] coupon=None
+2026-12-01 00:04:18.753 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=1 available=692
+2026-12-01 00:04:18.753 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=2 available=688
+2026-12-01 00:04:18.753 DEBUG   orderdesk.pricing: priced subtotal=2897.00 discount=0.00 tax=521.46 total=3418.46
+2026-12-01 00:04:18.753 DEBUG   orderdesk.storage: saved order_id=132
+2026-12-01 00:04:18.753 INFO    orderdesk.orders: order placed order_id=132 customer=C-1070 total=3418.46
+2026-12-01 00:04:21.202 INFO    orderdesk.orders: placing order customer=C-1065 lines=[('SKU-USB-C', 1), ('SKU-STAND', 1)] coupon=None
+2026-12-01 00:04:21.202 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=1 available=1861
+2026-12-01 00:04:21.202 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=1 available=675
+2026-12-01 00:04:21.202 DEBUG   orderdesk.pricing: priced subtotal=2148.00 discount=0.00 tax=386.64 total=2534.64
+2026-12-01 00:04:21.202 DEBUG   orderdesk.storage: saved order_id=133
+2026-12-01 00:04:21.202 INFO    orderdesk.orders: order placed order_id=133 customer=C-1065 total=2534.64
+2026-12-01 00:04:23.206 INFO    orderdesk.orders: placing order customer=C-1162 lines=[('SKU-STAND', 2)] coupon=FEST20
+2026-12-01 00:04:23.206 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=2 available=673
+2026-12-01 00:04:23.206 DEBUG   orderdesk.pricing: priced subtotal=3798.00 discount=759.60 tax=546.91 total=3585.31
+2026-12-01 00:04:23.206 DEBUG   orderdesk.storage: saved order_id=134
+2026-12-01 00:04:23.206 INFO    orderdesk.orders: order placed order_id=134 customer=C-1162 total=3585.31
+2026-12-01 00:04:25.874 INFO    orderdesk.orders: placing order customer=C-1115 lines=[('SKU-HUB', 3), ('SKU-MOUSE', 2)] coupon=None
+2026-12-01 00:04:25.874 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=3 available=689
+2026-12-01 00:04:25.874 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=2 available=686
+2026-12-01 00:04:25.874 DEBUG   orderdesk.pricing: priced subtotal=5495.00 discount=0.00 tax=989.10 total=6484.10
+2026-12-01 00:04:25.874 DEBUG   orderdesk.storage: saved order_id=135
+2026-12-01 00:04:25.874 INFO    orderdesk.orders: order placed order_id=135 customer=C-1115 total=6484.10
+2026-12-01 00:04:28.261 INFO    orderdesk.orders: placing order customer=C-1108 lines=[('SKU-MOUSE', 4)] coupon=FEST20
+2026-12-01 00:04:28.261 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=4 available=682
+2026-12-01 00:04:28.261 DEBUG   orderdesk.pricing: priced subtotal=3196.00 discount=639.20 tax=460.22 total=3017.02
+2026-12-01 00:04:28.261 DEBUG   orderdesk.storage: saved order_id=136
+2026-12-01 00:04:28.261 INFO    orderdesk.orders: order placed order_id=136 customer=C-1108 total=3017.02
+2026-12-01 00:04:30.281 INFO    orderdesk.orders: placing order customer=C-1171 lines=[('SKU-MOUSE', 1)] coupon=FEST20
+2026-12-01 00:04:30.281 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=1 available=681
+2026-12-01 00:04:30.281 DEBUG   orderdesk.pricing: priced subtotal=799.00 discount=159.80 tax=115.06 total=754.26
+2026-12-01 00:04:30.281 DEBUG   orderdesk.storage: saved order_id=137
+2026-12-01 00:04:30.281 INFO    orderdesk.orders: order placed order_id=137 customer=C-1171 total=754.26
+2026-12-01 00:04:32.495 INFO    orderdesk.orders: placing order customer=C-1029 lines=[('SKU-STAND', 3)] coupon=WELCOME10
+2026-12-01 00:04:32.495 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=3 available=670
+2026-12-01 00:04:32.495 DEBUG   orderdesk.pricing: priced subtotal=5697.00 discount=569.70 tax=922.91 total=6050.21
+2026-12-01 00:04:32.495 DEBUG   orderdesk.storage: saved order_id=138
+2026-12-01 00:04:32.495 INFO    orderdesk.orders: order placed order_id=138 customer=C-1029 total=6050.21
+2026-12-01 00:04:34.209 INFO    orderdesk.orders: placing order customer=C-1023 lines=[('SKU-MOUSE', 4), ('SKU-USB-C', 3)] coupon=WELCOME10
+2026-12-01 00:04:34.209 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=4 available=677
+2026-12-01 00:04:34.209 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=3 available=1858
+2026-12-01 00:04:34.209 DEBUG   orderdesk.pricing: priced subtotal=3943.00 discount=394.30 tax=638.77 total=4187.47
+2026-12-01 00:04:34.209 DEBUG   orderdesk.storage: saved order_id=139
+2026-12-01 00:04:34.209 INFO    orderdesk.orders: order placed order_id=139 customer=C-1023 total=4187.47
+2026-12-01 00:04:34.563 INFO    orderdesk.orders: placing order customer=C-1070 lines=[('SKU-STAND', 3), ('SKU-MOUSE', 2)] coupon=WELCOME10
+2026-12-01 00:04:34.563 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=3 available=667
+2026-12-01 00:04:34.563 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=2 available=675
+2026-12-01 00:04:34.563 DEBUG   orderdesk.pricing: priced subtotal=7295.00 discount=729.50 tax=1181.79 total=7747.29
+2026-12-01 00:04:34.563 DEBUG   orderdesk.storage: saved order_id=140
+2026-12-01 00:04:34.563 INFO    orderdesk.orders: order placed order_id=140 customer=C-1070 total=7747.29
+2026-12-01 00:04:36.347 INFO    orderdesk.orders: placing order customer=C-1079 lines=[('SKU-MOUSE', 2)] coupon=None
+2026-12-01 00:04:36.347 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=2 available=673
+2026-12-01 00:04:36.347 DEBUG   orderdesk.pricing: priced subtotal=1598.00 discount=0.00 tax=287.64 total=1885.64
+2026-12-01 00:04:36.347 DEBUG   orderdesk.storage: saved order_id=141
+2026-12-01 00:04:36.347 INFO    orderdesk.orders: order placed order_id=141 customer=C-1079 total=1885.64
+2026-12-01 00:04:36.411 INFO    orderdesk.orders: placing order customer=C-1134 lines=[('SKU-HUB', 1)] coupon=FEST20
+2026-12-01 00:04:36.411 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=1 available=688
+2026-12-01 00:04:36.411 DEBUG   orderdesk.pricing: priced subtotal=1299.00 discount=259.80 tax=187.06 total=1226.26
+2026-12-01 00:04:36.411 DEBUG   orderdesk.storage: saved order_id=142
+2026-12-01 00:04:36.411 INFO    orderdesk.orders: order placed order_id=142 customer=C-1134 total=1226.26
+2026-12-01 00:04:36.885 INFO    orderdesk.orders: placing order customer=C-1185 lines=[('SKU-STAND', 4), ('SKU-USB-C', 3)] coupon=FEST20
+2026-12-01 00:04:36.885 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=4 available=663
+2026-12-01 00:04:36.885 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=3 available=1855
+2026-12-01 00:04:36.885 DEBUG   orderdesk.pricing: priced subtotal=8343.00 discount=1668.60 tax=1201.39 total=7875.79
+2026-12-01 00:04:36.885 DEBUG   orderdesk.storage: saved order_id=143
+2026-12-01 00:04:36.885 INFO    orderdesk.orders: order placed order_id=143 customer=C-1185 total=7875.79
+2026-12-01 00:04:39.219 INFO    orderdesk.orders: placing order customer=C-1104 lines=[('SKU-STAND', 1), ('SKU-USB-C', 1)] coupon=None
+2026-12-01 00:04:39.219 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=1 available=662
+2026-12-01 00:04:39.219 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=1 available=1854
+2026-12-01 00:04:39.219 DEBUG   orderdesk.pricing: priced subtotal=2148.00 discount=0.00 tax=386.64 total=2534.64
+2026-12-01 00:04:39.219 DEBUG   orderdesk.storage: saved order_id=144
+2026-12-01 00:04:39.219 INFO    orderdesk.orders: order placed order_id=144 customer=C-1104 total=2534.64
+2026-12-01 00:04:39.399 INFO    orderdesk.orders: placing order customer=C-1093 lines=[('SKU-MOUSE', 4), ('SKU-USB-C', 3)] coupon=WELCOME10
+2026-12-01 00:04:39.399 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=4 available=669
+2026-12-01 00:04:39.399 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=3 available=1851
+2026-12-01 00:04:39.399 DEBUG   orderdesk.pricing: priced subtotal=3943.00 discount=394.30 tax=638.77 total=4187.47
+2026-12-01 00:04:39.399 DEBUG   orderdesk.storage: saved order_id=145
+2026-12-01 00:04:39.399 INFO    orderdesk.orders: order placed order_id=145 customer=C-1093 total=4187.47
+2026-12-01 00:04:39.720 INFO    orderdesk.orders: placing order customer=C-1069 lines=[('SKU-USB-C', 3), ('SKU-HUB', 1)] coupon=None
+2026-12-01 00:04:39.720 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=3 available=1848
+2026-12-01 00:04:39.720 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=1 available=687
+2026-12-01 00:04:39.720 DEBUG   orderdesk.pricing: priced subtotal=2046.00 discount=0.00 tax=368.28 total=2414.28
+2026-12-01 00:04:39.720 DEBUG   orderdesk.storage: saved order_id=146
+2026-12-01 00:04:39.720 INFO    orderdesk.orders: order placed order_id=146 customer=C-1069 total=2414.28
+2026-12-01 00:04:40.063 INFO    orderdesk.orders: placing order customer=C-1117 lines=[('SKU-HUB', 1)] coupon=FEST20
+2026-12-01 00:04:40.063 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=1 available=686
+2026-12-01 00:04:40.063 DEBUG   orderdesk.pricing: priced subtotal=1299.00 discount=259.80 tax=187.06 total=1226.26
+2026-12-01 00:04:40.063 DEBUG   orderdesk.storage: saved order_id=147
+2026-12-01 00:04:40.063 INFO    orderdesk.orders: order placed order_id=147 customer=C-1117 total=1226.26
+2026-12-01 00:04:42.711 INFO    orderdesk.orders: placing order customer=C-1046 lines=[('SKU-HUB', 2)] coupon=WELCOME10
+2026-12-01 00:04:42.711 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=2 available=684
+2026-12-01 00:04:42.711 DEBUG   orderdesk.pricing: priced subtotal=2598.00 discount=259.80 tax=420.88 total=2759.08
+2026-12-01 00:04:42.711 DEBUG   orderdesk.storage: saved order_id=148
+2026-12-01 00:04:42.711 INFO    orderdesk.orders: order placed order_id=148 customer=C-1046 total=2759.08
+2026-12-01 00:04:43.289 INFO    orderdesk.orders: placing order customer=C-1152 lines=[('SKU-STAND', 1), ('SKU-USB-C', 4)] coupon=None
+2026-12-01 00:04:43.289 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=1 available=661
+2026-12-01 00:04:43.289 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=4 available=1844
+2026-12-01 00:04:43.289 DEBUG   orderdesk.pricing: priced subtotal=2895.00 discount=0.00 tax=521.10 total=3416.10
+2026-12-01 00:04:43.289 DEBUG   orderdesk.storage: saved order_id=149
+2026-12-01 00:04:43.289 INFO    orderdesk.orders: order placed order_id=149 customer=C-1152 total=3416.10
+2026-12-01 00:04:43.408 INFO    orderdesk.orders: placing order customer=C-1180 lines=[('SKU-MOUSE', 3)] coupon=WELCOME10
+2026-12-01 00:04:43.408 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=3 available=666
+2026-12-01 00:04:43.408 DEBUG   orderdesk.pricing: priced subtotal=2397.00 discount=239.70 tax=388.31 total=2545.61
+2026-12-01 00:04:43.408 DEBUG   orderdesk.storage: saved order_id=150
+2026-12-01 00:04:43.408 INFO    orderdesk.orders: order placed order_id=150 customer=C-1180 total=2545.61
+2026-12-01 00:04:45.941 INFO    orderdesk.orders: placing order customer=C-1043 lines=[('SKU-USB-C', 4), ('SKU-MOUSE', 4)] coupon=WELCOME10
+2026-12-01 00:04:45.941 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=4 available=1840
+2026-12-01 00:04:45.941 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=4 available=662
+2026-12-01 00:04:45.941 DEBUG   orderdesk.pricing: priced subtotal=4192.00 discount=419.20 tax=679.10 total=4451.90
+2026-12-01 00:04:45.941 DEBUG   orderdesk.storage: saved order_id=151
+2026-12-01 00:04:45.941 INFO    orderdesk.orders: order placed order_id=151 customer=C-1043 total=4451.90
+2026-12-01 00:04:46.349 INFO    orderdesk.orders: placing order customer=C-1133 lines=[('SKU-USB-C', 4)] coupon=WELCOME10
+2026-12-01 00:04:46.349 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=4 available=1836
+2026-12-01 00:04:46.349 DEBUG   orderdesk.pricing: priced subtotal=996.00 discount=99.60 tax=161.35 total=1057.75
+2026-12-01 00:04:46.349 DEBUG   orderdesk.storage: saved order_id=152
+2026-12-01 00:04:46.349 INFO    orderdesk.orders: order placed order_id=152 customer=C-1133 total=1057.75
+2026-12-01 00:04:48.888 INFO    orderdesk.orders: placing order customer=C-1105 lines=[('SKU-MOUSE', 4), ('SKU-HUB', 4)] coupon=None
+2026-12-01 00:04:48.888 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=4 available=658
+2026-12-01 00:04:48.888 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=4 available=680
+2026-12-01 00:04:48.888 DEBUG   orderdesk.pricing: priced subtotal=8392.00 discount=0.00 tax=1510.56 total=9902.56
+2026-12-01 00:04:48.888 DEBUG   orderdesk.storage: saved order_id=153
+2026-12-01 00:04:48.888 INFO    orderdesk.orders: order placed order_id=153 customer=C-1105 total=9902.56
+2026-12-01 00:04:50.925 INFO    orderdesk.orders: placing order customer=C-1038 lines=[('SKU-STAND', 3), ('SKU-HUB', 1)] coupon=None
+2026-12-01 00:04:50.925 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=3 available=658
+2026-12-01 00:04:50.925 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=1 available=679
+2026-12-01 00:04:50.925 DEBUG   orderdesk.pricing: priced subtotal=6996.00 discount=0.00 tax=1259.28 total=8255.28
+2026-12-01 00:04:50.925 DEBUG   orderdesk.storage: saved order_id=154
+2026-12-01 00:04:50.925 INFO    orderdesk.orders: order placed order_id=154 customer=C-1038 total=8255.28
+2026-12-01 00:04:53.442 INFO    orderdesk.orders: placing order customer=C-1124 lines=[('SKU-USB-C', 1), ('SKU-MOUSE', 1)] coupon=WELCOME10
+2026-12-01 00:04:53.442 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=1 available=1835
+2026-12-01 00:04:53.442 DEBUG   orderdesk.inventory: reserved sku=SKU-MOUSE qty=1 available=657
+2026-12-01 00:04:53.442 DEBUG   orderdesk.pricing: priced subtotal=1048.00 discount=104.80 tax=169.78 total=1112.98
+2026-12-01 00:04:53.442 DEBUG   orderdesk.storage: saved order_id=155
+2026-12-01 00:04:53.442 INFO    orderdesk.orders: order placed order_id=155 customer=C-1124 total=1112.98
+2026-12-01 00:04:56.302 INFO    orderdesk.orders: placing order customer=C-1087 lines=[('SKU-HUB', 3), ('SKU-USB-C', 1)] coupon=None
+2026-12-01 00:04:56.302 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=3 available=676
+2026-12-01 00:04:56.302 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=1 available=1834
+2026-12-01 00:04:56.302 DEBUG   orderdesk.pricing: priced subtotal=4146.00 discount=0.00 tax=746.28 total=4892.28
+2026-12-01 00:04:56.302 DEBUG   orderdesk.storage: saved order_id=156
+2026-12-01 00:04:56.302 INFO    orderdesk.orders: order placed order_id=156 customer=C-1087 total=4892.28
+2026-12-01 00:04:58.060 INFO    orderdesk.orders: placing order customer=C-1043 lines=[('SKU-HUB', 1), ('SKU-STAND', 3)] coupon=None
+2026-12-01 00:04:58.060 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=1 available=675
+2026-12-01 00:04:58.060 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=3 available=655
+2026-12-01 00:04:58.060 DEBUG   orderdesk.pricing: priced subtotal=6996.00 discount=0.00 tax=1259.28 total=8255.28
+2026-12-01 00:04:58.060 DEBUG   orderdesk.storage: saved order_id=157
+2026-12-01 00:04:58.060 INFO    orderdesk.orders: order placed order_id=157 customer=C-1043 total=8255.28
+2026-12-01 00:05:00.466 INFO    orderdesk.orders: placing order customer=C-1147 lines=[('SKU-STAND', 1), ('SKU-USB-C', 1)] coupon=None
+2026-12-01 00:05:00.466 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=1 available=654
+2026-12-01 00:05:00.466 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=1 available=1833
+2026-12-01 00:05:00.466 DEBUG   orderdesk.pricing: priced subtotal=2148.00 discount=0.00 tax=386.64 total=2534.64
+2026-12-01 00:05:00.466 DEBUG   orderdesk.storage: saved order_id=158
+2026-12-01 00:05:00.466 INFO    orderdesk.orders: order placed order_id=158 customer=C-1147 total=2534.64
+2026-12-01 00:05:00.623 INFO    orderdesk.orders: placing order customer=C-1009 lines=[('SKU-USB-C', 3), ('SKU-HUB', 4)] coupon=FEST20
+2026-12-01 00:05:00.623 DEBUG   orderdesk.inventory: reserved sku=SKU-USB-C qty=3 available=1830
+2026-12-01 00:05:00.623 DEBUG   orderdesk.inventory: reserved sku=SKU-HUB qty=4 available=671
+2026-12-01 00:05:00.623 DEBUG   orderdesk.pricing: priced subtotal=5943.00 discount=1188.60 tax=855.79 total=5610.19
+2026-12-01 00:05:00.623 DEBUG   orderdesk.storage: saved order_id=159
+2026-12-01 00:05:00.623 INFO    orderdesk.orders: order placed order_id=159 customer=C-1009 total=5610.19
+2026-12-01 00:05:02.937 INFO    orderdesk.orders: placing order customer=C-1163 lines=[('SKU-STAND', 4)] coupon=None
+2026-12-01 00:05:02.937 DEBUG   orderdesk.inventory: reserved sku=SKU-STAND qty=4 available=650
+2026-12-01 00:05:02.937 DEBUG   orderdesk.pricing: priced subtotal=7596.00 discount=0.00 tax=1367.28 total=8963.28
+2026-12-01 00:05:02.937 DEBUG   orderdesk.storage: saved order_id=160
+2026-12-01 00:05:02.937 INFO    orderdesk.orders: order placed order_id=160 customer=C-1163 total=8963.28
+2026-12-01 00:05:03.217 DEBUG   orderdesk.app: cart quote lines=3 subtotal=40485.05 cache_hits=255 cache_misses=60
+2026-12-01 00:05:03.589 DEBUG   orderdesk.app: cart quote lines=1 subtotal=5196.00 cache_hits=256 cache_misses=60
+2026-12-01 00:05:03.687 DEBUG   orderdesk.app: cart quote lines=1 subtotal=13293.00 cache_hits=257 cache_misses=60
+2026-12-01 00:05:04.074 DEBUG   orderdesk.app: cart quote lines=1 subtotal=3995.00 cache_hits=258 cache_misses=60
+2026-12-01 00:05:04.545 DEBUG   orderdesk.app: cart quote lines=3 subtotal=48252.20 cache_hits=261 cache_misses=60
+2026-12-01 00:05:04.622 DEBUG   orderdesk.app: cart quote lines=1 subtotal=1743.00 cache_hits=262 cache_misses=60
+2026-12-01 00:05:04.818 DEBUG   orderdesk.app: cart quote lines=3 subtotal=22259.55 cache_hits=265 cache_misses=60
+2026-12-01 00:05:05.122 DEBUG   orderdesk.app: cart quote lines=2 subtotal=5294.00 cache_hits=267 cache_misses=60
+2026-12-01 00:05:05.544 DEBUG   orderdesk.app: cart quote lines=1 subtotal=799.00 cache_hits=268 cache_misses=60
+2026-12-01 00:05:05.703 DEBUG   orderdesk.app: cart quote lines=3 subtotal=18924.50 cache_hits=271 cache_misses=60
+2026-12-01 00:05:05.703 WARNING orderdesk.notifications: email attempt 1 failed to=c-1070@mail.example subject='Your order 132 has shipped' error=smtp relay timeout after 10s
+2026-12-01 00:05:05.834 DEBUG   orderdesk.app: cart quote lines=3 subtotal=50223.50 cache_hits=274 cache_misses=60
+2026-12-01 00:05:05.997 DEBUG   orderdesk.app: cart quote lines=2 subtotal=33840.55 cache_hits=276 cache_misses=60
+2026-12-01 00:05:06.324 DEBUG   orderdesk.app: cart quote lines=2 subtotal=15686.00 cache_hits=278 cache_misses=60
+2026-12-01 00:05:06.713 DEBUG   orderdesk.app: cart quote lines=1 subtotal=20994.00 cache_hits=279 cache_misses=60
+2026-12-01 00:05:06.940 DEBUG   orderdesk.app: cart quote lines=1 subtotal=4794.00 cache_hits=280 cache_misses=60
+2026-12-01 00:05:07.156 DEBUG   orderdesk.app: cart quote lines=2 subtotal=6993.00 cache_hits=282 cache_misses=60
+2026-12-01 00:05:07.384 DEBUG   orderdesk.app: cart quote lines=3 subtotal=15154.50 cache_hits=285 cache_misses=60
+2026-12-01 00:05:07.592 DEBUG   orderdesk.app: cart quote lines=2 subtotal=46956.55 cache_hits=287 cache_misses=60
+2026-12-01 00:05:07.830 DEBUG   orderdesk.app: cart quote lines=2 subtotal=21586.50 cache_hits=289 cache_misses=60
+2026-12-01 00:05:07.917 DEBUG   orderdesk.app: cart quote lines=1 subtotal=1992.00 cache_hits=290 cache_misses=60
+2026-12-01 00:05:08.192 DEBUG   orderdesk.app: cart quote lines=3 subtotal=45823.50 cache_hits=293 cache_misses=60
+2026-12-01 00:05:08.680 DEBUG   orderdesk.app: cart quote lines=2 subtotal=37809.55 cache_hits=295 cache_misses=60
+2026-12-01 00:05:08.916 DEBUG   orderdesk.app: cart quote lines=3 subtotal=22780.50 cache_hits=298 cache_misses=60
+2026-12-01 00:05:09.302 DEBUG   orderdesk.app: cart quote lines=1 subtotal=7590.50 cache_hits=299 cache_misses=60
+2026-12-01 00:05:09.425 DEBUG   orderdesk.app: cart quote lines=3 subtotal=36372.50 cache_hits=302 cache_misses=60
+2026-12-01 00:05:09.786 DEBUG   orderdesk.app: cart quote lines=2 subtotal=24989.00 cache_hits=304 cache_misses=60
+2026-12-01 00:05:10.176 DEBUG   orderdesk.app: cart quote lines=2 subtotal=6838.00 cache_hits=306 cache_misses=60
+2026-12-01 00:05:10.529 DEBUG   orderdesk.app: cart quote lines=3 subtotal=46131.50 cache_hits=309 cache_misses=60
+2026-12-01 00:05:10.812 DEBUG   orderdesk.app: cart quote lines=2 subtotal=22289.00 cache_hits=311 cache_misses=60
+2026-12-01 00:05:11.079 DEBUG   orderdesk.app: cart quote lines=1 subtotal=13996.00 cache_hits=312 cache_misses=60
+2026-12-01 00:05:11.419 DEBUG   orderdesk.app: cart quote lines=2 subtotal=36184.00 cache_hits=314 cache_misses=60
+2026-12-01 00:05:11.873 DEBUG   orderdesk.app: cart quote lines=2 subtotal=20642.55 cache_hits=316 cache_misses=60
+2026-12-01 00:05:11.990 DEBUG   orderdesk.app: cart quote lines=1 subtotal=3897.00 cache_hits=317 cache_misses=60
+2026-12-01 00:05:12.083 DEBUG   orderdesk.app: cart quote lines=1 subtotal=3897.00 cache_hits=318 cache_misses=60
+2026-12-01 00:05:12.470 DEBUG   orderdesk.app: cart quote lines=3 subtotal=19357.50 cache_hits=321 cache_misses=60
+2026-12-01 00:05:12.932 DEBUG   orderdesk.app: cart quote lines=1 subtotal=20994.00 cache_hits=322 cache_misses=60
+2026-12-01 00:05:13.215 DEBUG   orderdesk.app: cart quote lines=1 subtotal=2602.05 cache_hits=323 cache_misses=60
+2026-12-01 00:05:13.464 DEBUG   orderdesk.app: cart quote lines=1 subtotal=6392.00 cache_hits=324 cache_misses=60
+2026-12-01 00:05:13.838 DEBUG   orderdesk.app: cart quote lines=1 subtotal=3897.00 cache_hits=325 cache_misses=60
+2026-12-01 00:05:13.972 DEBUG   orderdesk.app: cart quote lines=1 subtotal=33240.50 cache_hits=326 cache_misses=60
+2026-12-01 00:05:14.142 DEBUG   orderdesk.app: cart quote lines=3 subtotal=24957.50 cache_hits=329 cache_misses=60
+2026-12-01 00:05:14.281 DEBUG   orderdesk.app: cart quote lines=1 subtotal=36564.55 cache_hits=330 cache_misses=60
+2026-12-01 00:05:14.595 DEBUG   orderdesk.app: cart quote lines=3 subtotal=25067.55 cache_hits=333 cache_misses=60
+2026-12-01 00:05:14.787 DEBUG   orderdesk.app: cart quote lines=3 subtotal=9243.00 cache_hits=336 cache_misses=60
+2026-12-01 00:05:14.941 DEBUG   orderdesk.app: cart quote lines=1 subtotal=7191.00 cache_hits=337 cache_misses=60
+2026-12-01 00:05:15.302 DEBUG   orderdesk.app: cart quote lines=2 subtotal=22684.00 cache_hits=339 cache_misses=60
+2026-12-01 00:05:15.781 DEBUG   orderdesk.app: cart quote lines=2 subtotal=18242.00 cache_hits=341 cache_misses=60
+2026-12-01 00:05:15.964 DEBUG   orderdesk.app: cart quote lines=3 subtotal=18232.00 cache_hits=344 cache_misses=60
+2026-12-01 00:05:16.332 DEBUG   orderdesk.app: cart quote lines=3 subtotal=8594.00 cache_hits=347 cache_misses=60
+2026-12-01 00:05:16.568 DEBUG   orderdesk.app: cart quote lines=2 subtotal=39403.15 cache_hits=349 cache_misses=60
+2026-12-01 00:05:17.002 DEBUG   orderdesk.app: cart quote lines=1 subtotal=15192.00 cache_hits=350 cache_misses=60
+2026-12-01 00:05:17.315 DEBUG   orderdesk.app: cart quote lines=1 subtotal=1494.00 cache_hits=351 cache_misses=60
+2026-12-01 00:05:17.485 DEBUG   orderdesk.app: cart quote lines=1 subtotal=498.00 cache_hits=352 cache_misses=60
+2026-12-01 00:05:17.633 DEBUG   orderdesk.app: cart quote lines=2 subtotal=16089.00 cache_hits=354 cache_misses=60
+2026-12-01 00:05:17.694 DEBUG   orderdesk.app: cart quote lines=2 subtotal=46815.05 cache_hits=356 cache_misses=60
+2026-12-01 00:05:17.959 DEBUG   orderdesk.app: cart quote lines=1 subtotal=2397.00 cache_hits=357 cache_misses=60
+2026-12-01 00:05:18.182 DEBUG   orderdesk.app: cart quote lines=1 subtotal=498.00 cache_hits=358 cache_misses=60
+2026-12-01 00:05:18.309 DEBUG   orderdesk.app: cart quote lines=1 subtotal=1992.00 cache_hits=359 cache_misses=60
+2026-12-01 00:05:18.521 DEBUG   orderdesk.app: cart quote lines=2 subtotal=7938.00 cache_hits=361 cache_misses=60
+2026-12-01 00:05:18.716 DEBUG   orderdesk.app: cart quote lines=1 subtotal=3196.00 cache_hits=362 cache_misses=60
+2026-12-01 00:05:19.115 DEBUG   orderdesk.app: cart quote lines=3 subtotal=53614.15 cache_hits=365 cache_misses=60
+2026-12-01 00:05:19.229 DEBUG   orderdesk.app: cart quote lines=1 subtotal=2365.50 cache_hits=366 cache_misses=60
+2026-12-01 00:05:19.725 DEBUG   orderdesk.app: cart quote lines=1 subtotal=7590.50 cache_hits=367 cache_misses=60
+2026-12-01 00:05:19.991 DEBUG   orderdesk.app: cart quote lines=1 subtotal=5697.00 cache_hits=368 cache_misses=60
+2026-12-01 00:05:20.311 DEBUG   orderdesk.app: cart quote lines=2 subtotal=34287.00 cache_hits=370 cache_misses=60
+2026-12-01 00:05:20.571 DEBUG   orderdesk.app: cart quote lines=3 subtotal=34181.00 cache_hits=373 cache_misses=60
+2026-12-01 00:05:20.997 DEBUG   orderdesk.app: cart quote lines=1 subtotal=11691.00 cache_hits=374 cache_misses=60
+2026-12-01 00:05:21.417 DEBUG   orderdesk.app: cart quote lines=3 subtotal=28331.00 cache_hits=377 cache_misses=60
+2026-12-01 00:05:21.717 DEBUG   orderdesk.app: cart quote lines=2 subtotal=20642.55 cache_hits=379 cache_misses=60
+2026-12-01 00:05:21.984 DEBUG   orderdesk.app: cart quote lines=2 subtotal=24432.50 cache_hits=381 cache_misses=60
+2026-12-01 00:05:22.358 DEBUG   orderdesk.app: cart quote lines=1 subtotal=1598.00 cache_hits=382 cache_misses=60
+2026-12-01 00:05:22.794 DEBUG   orderdesk.app: cart quote lines=1 subtotal=1743.00 cache_hits=383 cache_misses=60
+2026-12-01 00:05:23.024 DEBUG   orderdesk.app: cart quote lines=3 subtotal=45000.55 cache_hits=386 cache_misses=60
+2026-12-01 00:05:23.404 DEBUG   orderdesk.app: cart quote lines=2 subtotal=24681.50 cache_hits=388 cache_misses=60
+2026-12-01 00:05:23.886 DEBUG   orderdesk.app: cart quote lines=2 subtotal=9693.00 cache_hits=390 cache_misses=60
+2026-12-01 00:05:24.146 DEBUG   orderdesk.app: cart quote lines=1 subtotal=7794.00 cache_hits=391 cache_misses=60
+2026-12-01 00:05:24.300 DEBUG   orderdesk.app: cart quote lines=3 subtotal=15801.60 cache_hits=394 cache_misses=60
+2026-12-01 00:05:24.455 DEBUG   orderdesk.app: cart quote lines=1 subtotal=18040.50 cache_hits=395 cache_misses=60
+2026-12-01 00:05:24.828 DEBUG   orderdesk.app: cart quote lines=2 subtotal=11007.60 cache_hits=397 cache_misses=60
+2026-12-01 00:05:25.182 DEBUG   orderdesk.app: cart quote lines=3 subtotal=21585.00 cache_hits=400 cache_misses=60
+2026-12-01 00:05:25.182 ERROR   orderdesk.app: support lookup order_id=90 receipt_customer=C-1093 stored_customer=C-1166
+2026-12-01 00:05:25.182 ERROR   orderdesk.app: support lookup order_id=91 receipt_customer=C-1005 stored_customer=C-1072

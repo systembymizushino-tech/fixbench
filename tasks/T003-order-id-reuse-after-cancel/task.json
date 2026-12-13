@@ -5,5 +5,5 @@
   "fault_type": "id counter seeded from count instead of max id",
   "files_involved": 2,
   "fault_obviousness": "low",
-  "prompt": "Support reports that when they look up an order using the order id printed on a customer's receipt, they sometimes get a different customer's order, and some orders seem to have vanished. It started after customers were allowed to cancel orders. There was also a deploy (service restart) during the day.\n\nThe service logs are in `logs/app.log` (this is a busy log). Find the root cause, fix it in the `orderdesk` package, and keep the existing tests in `tests/` passing. Orders that already exist on disk must keep their ids."
+  "prompt": "Support: a few customers who called about their orders were looked up by the order number on their emailed receipt, and the system showed someone else's order. A couple of other customers say their order disappeared from their account. It is rare and nobody can reproduce it on staging. Email delivery has also been unreliable this week.\n\nLogs for the day are in `logs/app.log` (a busy log). Find the root cause and fix it in the `orderdesk` package, and keep the existing tests passing. Orders that already exist on disk must keep their ids."
 }
