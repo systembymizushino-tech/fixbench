@@ -1,0 +1,9 @@
+{
+  "id": "T001",
+  "title": "Bulk discount not applied at the advertised quantity",
+  "difficulty": "easy",
+  "fault_type": "off-by-one comparison",
+  "files_involved": 1,
+  "fault_obviousness": "high",
+  "prompt": "Support ticket #5521: customer C-1042 ordered exactly 10 USB-C cables. The product page says \"5% off when you buy 10 or more\", but their receipt shows no discount. Customers who bought 12 or 15 say they got the discount.\n\nThe service logs from that period are in `logs/app.log`. Find the root cause, fix it in the `orderdesk` package, and make sure the existing tests in `tests/` still pass. Do not change the advertised discount policy."
+}

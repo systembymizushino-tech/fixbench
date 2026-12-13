@@ -1,0 +1,9 @@
+{
+  "id": "T003",
+  "title": "Support finds the wrong customer's order behind a receipt",
+  "difficulty": "hard",
+  "fault_type": "id counter seeded from count instead of max id",
+  "files_involved": 2,
+  "fault_obviousness": "low",
+  "prompt": "Support reports that when they look up an order using the order id printed on a customer's receipt, they sometimes get a different customer's order, and some orders seem to have vanished. It started after customers were allowed to cancel orders. There was also a deploy (service restart) during the day.\n\nThe service logs are in `logs/app.log` (this is a busy log). Find the root cause, fix it in the `orderdesk` package, and keep the existing tests in `tests/` passing. Orders that already exist on disk must keep their ids."
+}
