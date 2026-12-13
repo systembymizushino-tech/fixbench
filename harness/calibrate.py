@@ -33,9 +33,17 @@ PROMPT = """You are a software engineer on call. Fix the problem below in a Pyth
 ## Repository files
 {files}
 
-Find the root cause and fix it with a minimal change. Return JSON only:
-{{"files": {{"<path>": "<complete new file content>"}}, "explanation": "<root cause and fix>"}}
-Include only files you changed, each in full. Paths must be ones shown above."""
+Find the root cause and fix it with a minimal change. Return the files you changed, each in full, with paths
+exactly as shown above, and a short explanation of the root cause and fix."""
+
+SCHEMA = {"type": "OBJECT", "properties": {
+    "files": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
+        "path": {"type": "STRING"}, "content": {"type": "STRING"}}, "required": ["path", "content"]}},
+    "explanation": {"type": "STRING"}}, "required": ["files", "explanation"]}
+
+
+class ProviderUnavailable(Exception):
+    pass
 
 
 def _env():
@@ -78,8 +86,9 @@ def _gemini(key, model, prompt, temperature):
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     body = json.dumps({"contents": [{"role": "user", "parts": [{"text": prompt}]}],
                        "generationConfig": {"temperature": temperature,
-                                            "responseMimeType": "application/json"}}).encode()
-    for attempt in range(6):
+                                            "responseMimeType": "application/json",
+                                            "responseSchema": SCHEMA}}).encode()
+    for attempt in range(9):
         req = urllib.request.Request(url, data=body, method="POST",
                                      headers={"Content-Type": "application/json", "x-goog-api-key": key})
         try:
@@ -90,15 +99,17 @@ def _gemini(key, model, prompt, temperature):
             detail = e.read().decode()[:300]
             if e.code == 429 and "per day" in detail.lower():
                 raise SystemExit(f"daily quota for {model} used up; try tomorrow or another GEMINI_MODEL")
-            if e.code in (429, 500, 503) and attempt < 5:
-                time.sleep(min(60, 5 * 2 ** attempt))
+            if e.code in (429, 500, 503) and attempt < 8:
+                time.sleep(min(90, 5 * 2 ** attempt))
                 continue
+            if e.code in (429, 500, 503):
+                raise ProviderUnavailable(f"{e.code} after retries")
             raise SystemExit(f"Gemini error {e.code}: {detail}")
         except (urllib.error.URLError, TimeoutError, ConnectionError):
-            if attempt < 5:
-                time.sleep(10)
+            if attempt < 8:
+                time.sleep(15)
                 continue
-            raise
+            raise ProviderUnavailable("network")
 
 
 def _repo_files(ws):
@@ -111,7 +122,10 @@ def task_version(task_dir):
     h = hashlib.sha256()
     for p in sorted(task_dir.rglob("*")):
         if p.is_file() and "__pycache__" not in p.parts and p.name != "rubric.md":
-            h.update(str(p.relative_to(task_dir)).encode())
+            h.update(p.relative_to(task_dir).as_posix().encode())
+            if p.suffix in (".py", ".json", ".log", ".md"):
+                h.update(p.read_bytes().replace(b"\r\n", b"\n"))
+                continue
             h.update(p.read_bytes())
     return h.hexdigest()[:8]
 
@@ -127,10 +141,12 @@ def attempt(task_dir, temperature, build_workspace, score):
         prompt = PROMPT.format(task=(ws / "TASK.md").read_text(encoding="utf-8"), log=log,
                                files="\n".join(f"### {p}\n```python\n{t}```\n" for p, t in files.items()))
         raw = _gemini(key, model, prompt, temperature)
+        invalid = False
         try:
-            changed = json.loads(raw).get("files") or {}
-        except (json.JSONDecodeError, AttributeError):
-            changed = {}
+            got = json.loads(raw).get("files") or []
+            changed = ({f["path"]: f["content"] for f in got} if isinstance(got, list) else dict(got))
+        except (json.JSONDecodeError, AttributeError, KeyError, TypeError):
+            changed, invalid = {}, True
         applied = [p for p, t in changed.items() if p in files and isinstance(t, str)]
         for p in applied:
             (ws / p).write_text(changed[p], encoding="utf-8")
@@ -141,7 +157,7 @@ def attempt(task_dir, temperature, build_workspace, score):
     saved = ROOT / "calibration" / "attempts" / f"{task_id}-{version}-{datetime.now(timezone.utc):%Y%m%dT%H%M%S}-t{temperature}.json"
     saved.parent.mkdir(parents=True, exist_ok=True)
     saved.write_text(raw, encoding="utf-8")
-    rec = {"task": task_id, "version": version, "model": model, "response": saved.name,
+    rec = {"task": task_id, "version": version, "model": model, "response": saved.name, "invalid": invalid,
            "temperature": temperature, "files_changed": applied, "resolved": result["resolved"],
            "hidden_passed": result["hidden_passed"], "hidden_total": result["hidden_total"],
            "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
@@ -158,8 +174,10 @@ def report():
     by, latest = {}, {}
     for r in rows:
         v = r.get("version", "v1")
-        by.setdefault((r["task"], v, r["model"]), []).append(r["resolved"])
         latest[r["task"]] = v
+        if r.get("invalid"):
+            continue                      # unreadable answers are a harness problem, not a task result
+        by.setdefault((r["task"], v, r["model"]), []).append(r["resolved"])
     out = ["| Task | Version | Model | Attempts | Solved | Pass rate |", "|---|---|---|---|---|---|"]
     for (t, v, m), res in sorted(by.items(), key=lambda kv: (kv[0][0], kv[0][1] != latest[kv[0][0]])):
         mark = "" if v == latest[t] else " (old)"

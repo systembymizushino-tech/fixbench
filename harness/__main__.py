@@ -186,7 +186,11 @@ def main():
                 print(f"{t}: current version already calibrated, skipping")
                 continue
             for i in range(a.attempts):
-                r = calibrate.attempt(find_task(t), temps[i % len(temps)], build_workspace, score)
+                try:
+                    r = calibrate.attempt(find_task(t), temps[i % len(temps)], build_workspace, score)
+                except calibrate.ProviderUnavailable as e:
+                    print(f"{t} attempt {i + 1}: model unavailable ({e}), skipped")
+                    continue
                 print(f"{r['task']} attempt {i + 1} ({r['model']}, t={r['temperature']}): "
                       f"{'SOLVED' if r['resolved'] else 'failed'} hidden {r['hidden_passed']}/{r['hidden_total']}")
         print(calibrate.report())
