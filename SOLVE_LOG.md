@@ -14,7 +14,7 @@ python -m harness score T001 --workspace work/T001
 
 | Task | Date | Time taken | Hints used (0-3) | Root cause I found (one sentence) | Hidden tests | Notes |
 |---|---|---|---|---|---|---|
-| T001 | | | | | | |
+| T001 | 2026-12-13 | 5-10 min | 0 | The bulk-discount condition used `>` instead of `>=`, so orders of exactly 10 units were excluded although the policy says "10 or more". | 5/5 hidden, 23/23 visible: resolved | Fix: `qty > config.BULK_THRESHOLD` to `>=`. No regression test added. |
 | T002 | | | | | | |
 | T003 | | | | | | |
 | T004 | | | | | | |
