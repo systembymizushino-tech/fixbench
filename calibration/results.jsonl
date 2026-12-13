@@ -1,0 +1,12 @@
+{"task": "T001", "model": "gemini-3.5-flash-lite", "temperature": 0.2, "files_changed": ["orderdesk/pricing.py"], "resolved": true, "hidden_passed": 5, "hidden_total": 5, "at": "2026-12-13T09:16:10+00:00"}
+{"task": "T001", "model": "gemini-3.5-flash-lite", "temperature": 0.7, "files_changed": ["orderdesk/pricing.py"], "resolved": true, "hidden_passed": 5, "hidden_total": 5, "at": "2026-12-13T09:16:22+00:00"}
+{"task": "T001", "model": "gemini-3.5-flash-lite", "temperature": 1.0, "files_changed": ["orderdesk/pricing.py"], "resolved": true, "hidden_passed": 5, "hidden_total": 5, "at": "2026-12-13T09:16:28+00:00"}
+{"task": "T002", "model": "gemini-3.5-flash-lite", "temperature": 0.2, "files_changed": ["orderdesk/pricing.py", "orderdesk/orders.py"], "resolved": true, "hidden_passed": 5, "hidden_total": 5, "at": "2026-12-13T09:16:43+00:00"}
+{"task": "T002", "model": "gemini-3.5-flash-lite", "temperature": 0.7, "files_changed": ["orderdesk/pricing.py"], "resolved": false, "hidden_passed": 1, "hidden_total": 5, "at": "2026-12-13T09:16:49+00:00"}
+{"task": "T002", "model": "gemini-3.5-flash-lite", "temperature": 1.0, "files_changed": ["orderdesk/pricing.py"], "resolved": false, "hidden_passed": 1, "hidden_total": 5, "at": "2026-12-13T09:16:58+00:00"}
+{"task": "T003", "model": "gemini-3.5-flash-lite", "temperature": 0.2, "files_changed": ["orderdesk/storage.py"], "resolved": true, "hidden_passed": 4, "hidden_total": 4, "at": "2026-12-13T09:17:11+00:00"}
+{"task": "T003", "model": "gemini-3.5-flash-lite", "temperature": 0.7, "files_changed": ["orderdesk/storage.py"], "resolved": true, "hidden_passed": 4, "hidden_total": 4, "at": "2026-12-13T09:18:38+00:00"}
+{"task": "T003", "model": "gemini-3.5-flash-lite", "temperature": 1.0, "files_changed": ["orderdesk/storage.py"], "resolved": true, "hidden_passed": 4, "hidden_total": 4, "at": "2026-12-13T09:18:44+00:00"}
+{"task": "T004", "model": "gemini-3.5-flash-lite", "temperature": 0.2, "files_changed": ["orderdesk/payments.py"], "resolved": true, "hidden_passed": 6, "hidden_total": 6, "at": "2026-12-13T09:18:55+00:00"}
+{"task": "T004", "model": "gemini-3.5-flash-lite", "temperature": 0.7, "files_changed": ["orderdesk/payments.py"], "resolved": true, "hidden_passed": 6, "hidden_total": 6, "at": "2026-12-13T09:19:05+00:00"}
+{"task": "T004", "model": "gemini-3.5-flash-lite", "temperature": 1.0, "files_changed": ["orderdesk/payments.py"], "resolved": true, "hidden_passed": 6, "hidden_total": 6, "at": "2026-12-13T09:19:25+00:00"}
