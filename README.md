@@ -1,7 +1,8 @@
 # FixBench
 
 An executable benchmark for AI bug-fixing agents. Each task gives the solver a small Python service (orders,
-inventory, pricing, storage, and a payment-provider integration) with an injected fault, the service and alert logs
+inventory, pricing, storage, cart quotes, notifications, a payment-provider integration, a payment
+recovery job, provider webhooks and feature flags) with an injected fault, the service and alert logs
 from when it failed, and a short support ticket. The solver must find the root
 cause and write a fix. **Hidden tests** decide whether the fix is correct, so a fix that only looks right is
 not counted.
@@ -12,8 +13,12 @@ not counted.
 |---|---|---|---|---|
 | T001 | easy | off-by-one comparison | 240 | 1 |
 | T002 | medium | missing cleanup on error path | 562 | 2 |
-| T003 | hard | id counter seeded from count instead of max id | 903 | 2 |
-| T004 | hard | idempotency key lost on retry (payment integration) | 1830 | 3 |
+| T003 | hard | id counter seeded from count instead of max id | 1146 | 2 |
+| T004 | hard | idempotency key dropped by a background job (integration) | 2953 | 4 |
+| T005 | medium | configuration precedence (file overrides environment) | 2782 | 2 |
+| T006 | medium | shared module-level cache leaks state between instances (test-order dependent) | 90 | 2 |
+| T007 | hard | webhook signature verified over re-serialised JSON instead of the raw body (integration) | 1531 | 2 |
+| T008 | medium | feature-flag parser treats an undocumented-as-false value as true (configuration) | 2914 | 2 |
 
 Difficulty is calibrated on three things: how much log there is to read, how directly the log points at the
 fault, and how many files have to be traced to find it.
