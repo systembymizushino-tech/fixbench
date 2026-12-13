@@ -1,23 +1,26 @@
-# T004 rubric: duplicate charges on retry
+# T004 rubric: duplicate charges after a provider outage
 
-**Root cause:** `PaymentClient.charge` computes an idempotency key (the checkout passes `order-<id>`), but the call
-`self._post("/v1/charges", body)` drops it, so `_post` falls back to a fresh `uuid4()` on every attempt. When the
-provider processes a charge and the connection is then reset, the retry arrives with a new key and the provider
-charges again. Fix: pass `key` through to `_post` (and make `key` required there) so every attempt carries the same key.
+**Root cause:** during the outage, checkout's payment attempts reach the provider (which charges) but every response
+is lost, so checkout leaves the order `payment_pending`. `PaymentRecoveryJob.run_once` later retries the payment but
+calls `payments.charge(...)` without `idempotency_key`, so the client generates a fresh key and the provider charges
+again. Checkout itself and `PaymentClient` are correct. Fix: the recovery job must pass the order's key
+(`order-<id>`), the same one checkout used.
 
 | Criterion | Points | Pass condition |
 |---|---|---|
 | Hidden tests | 6 | All hidden and visible tests pass |
-| Root cause named | 2 | Ties the `charge attempt N failed ... ConnectionResetError/RemoteDisconnected` lines to the reconciliation alerts, and explains that the retry used a new idempotency key |
-| Correct fix | 1 | Same key on every attempt, taken from the caller; retries on 5xx and connection errors kept |
-| Regression test | 1 | A dropped response followed by a retry produces exactly one provider charge |
+| Root cause named | 2 | Locates the duplicate in the recovery job, not the client's retry loop; links outage, `payment_pending`, `recovering payment` and the reconciliation alerts |
+| Correct fix | 1 | Recovery reuses the checkout key; retries and recovery both still work |
+| Regression test | 1 | Checkout dropped after processing, then recovery: exactly one provider charge |
 
 ## Plausible but wrong fixes
-- Stop retrying connection errors: no duplicates, but every reset now fails a paid checkout (and the money may
-  still have been taken). Caught by `test_connection_errors_are_still_retried`.
-- Raise the timeout: resets are not timeouts, so duplicates continue.
-- Generate one `uuid4()` per `charge()` call, ignoring the caller's key: fixes retries inside one call, but a
-  checkout retried after a crash charges again. Caught by `test_repeated_charge_call_with_same_key_is_one_charge`.
-- A constant key for all requests: every later order returns the first order's charge. Caught by
-  `test_different_orders_are_different_charges`.
-- Refunding duplicates in the reconciliation job: treats the symptom.
+- Changing `PaymentClient` (the noisy retry warnings point there): the client already reuses one key per call.
+- Removing retries on dropped connections: caught by `test_client_still_retries_dropped_connections`.
+- Cancelling pending orders instead of recovering them: customers who were charged lose their order. Caught by `test_recovery_still_charges_and_marks_paid`.
+- A constant key: every recovered order maps to the first charge. Caught by `test_two_pending_orders_are_two_charges`.
+
+## Difficulty design
+- The fault is one argument missing in a module the logs mention only in INFO lines, while hundreds of WARNING
+  lines from the payment client's retries, SMTP timeouts and an outage alert point elsewhere.
+- Reading the client alone suggests it is correct, which it is; the solver has to follow the order through
+  checkout, the pending state and the recovery job.

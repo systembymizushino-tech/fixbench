@@ -2,8 +2,8 @@
   "id": "T004",
   "title": "Customers charged twice for one order",
   "difficulty": "hard",
-  "fault_type": "idempotency key lost on retry (integration)",
-  "files_involved": 3,
-  "fault_obviousness": "low",
-  "prompt": "Escalation from finance: during yesterday's payment-provider incident, several customers were debited twice for a single order. The provider's status page says it had elevated 503s and connection resets for about an hour, and insists its API is idempotent. Our order records show each affected order as paid once.\n\nThe service and alert logs from that window are in `logs/app.log`. Payment code lives in the `orderdesk` package (`payments.py`, `checkout.py`, `settings.py`), and `tests/fake_provider.py` simulates the provider. Find the root cause and fix it so a checkout can never charge a customer twice, while transient provider failures are still retried. Keep the existing tests passing."
+  "fault_type": "idempotency key dropped by a background job (integration)",
+  "files_involved": 4,
+  "fault_obviousness": "very low",
+  "prompt": "Escalation from finance: after yesterday's payment-provider incident, several customers were debited twice for a single order. The provider says its API is idempotent and that it saw requests with different idempotency keys for those orders. Our order records show each affected order as paid once.\n\nService, job and alert logs for the day are in `logs/app.log`. The payment flow spans several modules in the `orderdesk` package, and `tests/fake_provider.py` simulates the provider. Find the root cause and fix it so a customer can never be charged twice for one order, while transient provider failures are still retried and orders caught in an outage still get paid. Keep the existing tests passing."
 }
