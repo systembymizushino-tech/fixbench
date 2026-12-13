@@ -1,9 +1,17 @@
 {
   "id": "T005",
   "title": "Orders paid but no money arriving after a deploy",
-  "difficulty": "medium",
   "fault_type": "misspelled environment variable name (configuration)",
   "files_involved": 2,
   "fault_obviousness": "very low",
-  "prompt": "Finance: since yesterday afternoon's release, the payment provider's settlement report shows almost no live payments, but our system shows every order as paid and customers say checkout works. Nobody changed the payment code in that release; it was mostly an infrastructure change. There were also email delivery alerts that day.\n\nLogs for the day are in `logs/app.log`. Find the root cause and fix it in the `orderdesk` package so production uses the payment settings operations configured for it. Do not change the committed config file or tests to hide the problem, and keep the existing tests passing."
+  "prompt": "Finance: since yesterday afternoon's release, the payment provider's settlement report shows almost no live payments, but our system shows every order as paid and customers say checkout works. Nobody changed the payment code in that release; it was mostly an infrastructure change. There were also email delivery alerts that day.\n\nLogs for the day are in `logs/app.log`. Find the root cause and fix it in the `orderdesk` package so production uses the payment settings operations configured for it. Do not change the committed config file or tests to hide the problem, and keep the existing tests passing.",
+  "designed_difficulty": "medium",
+  "difficulty": "hard",
+  "calibration": {
+    "model": "gemini-3.5-flash-lite",
+    "attempts": 3,
+    "solved": 0,
+    "pass_rate": 0.0,
+    "date": "2026-12-13"
+  }
 }

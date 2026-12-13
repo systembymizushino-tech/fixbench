@@ -121,8 +121,11 @@ def task_version(task_dir):
     """Short hash of what defines a task (fault, hidden tests, prompt, logs): changes when the task is redesigned."""
     h = hashlib.sha256()
     for p in sorted(task_dir.rglob("*")):
-        if p.is_file() and "__pycache__" not in p.parts and p.name != "rubric.md":
+        if p.is_file() and "__pycache__" not in p.parts and p.name not in ("rubric.md", "DESIGN.md"):
             h.update(p.relative_to(task_dir).as_posix().encode())
+            if p.name == "task.json":            # only the prompt defines the task; labels and stats do not
+                h.update(json.loads(p.read_text(encoding="utf-8"))["prompt"].encode())
+                continue
             if p.suffix in (".py", ".json", ".log", ".md"):
                 h.update(p.read_bytes().replace(b"\r\n", b"\n"))
                 continue

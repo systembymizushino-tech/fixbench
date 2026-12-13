@@ -1,9 +1,17 @@
 {
   "id": "T007",
   "title": "Some refunds never show up in our system",
-  "difficulty": "hard",
   "fault_type": "webhook signature verified over re-serialised JSON instead of the raw body (integration)",
   "files_involved": 2,
   "fault_obviousness": "low",
-  "prompt": "Finance: refunds issued in the payment provider's dashboard are mostly reflected in our order system, but a few never are, so those customers still show as paid. The provider emailed that our webhook endpoint returned 401 for some events even after retries and that it will disable the endpoint if this continues. Infra mentioned clock drift warnings on that host the same day.\n\nLogs are in `logs/app.log`. Find the root cause and fix it in the `orderdesk` package. Webhooks must stay authenticated and protected against replays. Keep the existing tests passing."
+  "prompt": "Finance: refunds issued in the payment provider's dashboard are mostly reflected in our order system, but a few never are, so those customers still show as paid. The provider emailed that our webhook endpoint returned 401 for some events even after retries and that it will disable the endpoint if this continues. Infra mentioned clock drift warnings on that host the same day.\n\nLogs are in `logs/app.log`. Find the root cause and fix it in the `orderdesk` package. Webhooks must stay authenticated and protected against replays. Keep the existing tests passing.",
+  "designed_difficulty": "hard",
+  "difficulty": "hard",
+  "calibration": {
+    "model": "gemini-3.5-flash-lite",
+    "attempts": 3,
+    "solved": 1,
+    "pass_rate": 0.33,
+    "date": "2026-12-13"
+  }
 }

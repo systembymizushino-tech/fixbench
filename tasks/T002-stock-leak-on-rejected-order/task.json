@@ -1,9 +1,17 @@
 {
   "id": "T002",
   "title": "Product shows as in stock but checkout says out of stock",
-  "difficulty": "medium",
   "fault_type": "missing cleanup on error path",
   "files_involved": 2,
   "fault_obviousness": "medium",
-  "prompt": "Customer C-3200 tried to buy one mechanical keyboard (SKU-KB). The product page showed it in stock and the warehouse confirms 6 physical units with none sold, but checkout failed with out of stock. Earlier that day several customers had tried a coupon code from an old marketing email.\n\nThe service logs are in `logs/app.log`. Find the root cause, fix it in the `orderdesk` package, and keep the existing tests in `tests/` passing."
+  "prompt": "Customer C-3200 tried to buy one mechanical keyboard (SKU-KB). The product page showed it in stock and the warehouse confirms 6 physical units with none sold, but checkout failed with out of stock. Earlier that day several customers had tried a coupon code from an old marketing email.\n\nThe service logs are in `logs/app.log`. Find the root cause, fix it in the `orderdesk` package, and keep the existing tests in `tests/` passing.",
+  "designed_difficulty": "medium",
+  "difficulty": "hard",
+  "calibration": {
+    "model": "gemini-3.5-flash-lite",
+    "attempts": 3,
+    "solved": 0,
+    "pass_rate": 0.0,
+    "date": "2026-12-13"
+  }
 }

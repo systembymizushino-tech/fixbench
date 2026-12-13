@@ -9,19 +9,19 @@ not counted.
 
 ## Tasks
 
-| ID | Difficulty | Fault type | Log lines | Files to trace |
+| ID | Tier | Model pass rate | Fault type | Log lines |
 |---|---|---|---|---|
-| T001 | easy | off-by-one comparison | 240 | 1 |
-| T002 | medium | missing cleanup on error path | 562 | 2 |
-| T003 | hard | id counter seeded from count instead of max id | 1146 | 2 |
-| T004 | hard | idempotency key dropped by a background job (integration) | 2953 | 4 |
-| T005 | medium | configuration precedence (file overrides environment) | 2782 | 2 |
-| T006 | medium | shared module-level cache leaks state between instances (test-order dependent) | 90 | 2 |
-| T007 | hard | webhook signature verified over re-serialised JSON instead of the raw body (integration) | 1531 | 2 |
-| T008 | medium | feature-flag parser treats an undocumented-as-false value as true (configuration) | 2914 | 2 |
+| T001 | easy | 6/6 | off-by-one comparison | 240 |
+| T002 | hard | 0/3 | missing cleanup on error path | 562 |
+| T003 | hard | 1/4 | id counter seeded from count instead of max id | 1146 |
+| T004 | easy | 4/4 | recovery job uses a per-run idempotency key (integration) | 2953 |
+| T005 | hard | 0/3 | misspelled environment variable name (configuration) | 2782 |
+| T006 | easy | 3/3 | cache storage declared as a class attribute, shared by every instance (test-order dependent) | 90 |
+| T007 | hard | 1/3 | webhook signature verified over re-serialised JSON instead of the raw body (integration) | 1531 |
+| T008 | easy | 3/3 | flag evaluated once at startup, so config reloads never apply (configuration) | 2914 |
 
-Difficulty is calibrated on three things: how much log there is to read, how directly the log points at the
-fault, and how many files have to be traced to find it.
+Tiers are measured, not guessed: each task's pass rate comes from `gemini-3.5-flash-lite` attempting it with the
+same information a solver gets. See [DESIGN.md](DESIGN.md) for the calibration history and what each round changed.
 
 ## Layout
 
