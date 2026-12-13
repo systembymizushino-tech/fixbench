@@ -1,0 +1,9 @@
+{
+  "id": "T009",
+  "title": "Provider outage, but on-call was never paged",
+  "difficulty": "medium",
+  "fault_type": "rolling window compares seconds with milliseconds, diluting the alert (observability)",
+  "files_involved": 3,
+  "fault_obviousness": "low",
+  "prompt": "Incident review: yesterday the payment provider had a 40-minute outage. Most checkout payments failed during that window, but the `payments_error_rate` alert never paged on-call; we found out from customer complaints. The alert definition (25% failures over 60 seconds, at least 10 events) is unchanged and was tested when it was added.\n\nService and monitoring logs for the day are in `logs/app.log`. Find the root cause and fix it in the `orderdesk` package so the alert pages during an outage like this one without paging on normal traffic. Do not change the alert's threshold or minimum events. Keep the existing tests passing."
+}
