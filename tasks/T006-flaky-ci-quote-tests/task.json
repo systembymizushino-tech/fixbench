@@ -1,0 +1,9 @@
+{
+  "id": "T006",
+  "title": "CI fails on main about half the time",
+  "difficulty": "medium",
+  "fault_type": "shared module-level cache leaks state between instances (test-order dependent)",
+  "files_involved": 2,
+  "fault_obviousness": "low",
+  "prompt": "The `test` job on main has been failing intermittently for two days, roughly every other run, always in the quote tests. It never fails locally (`pytest` from the service folder) and a re-run usually goes green, so people have started re-running CI until it passes. CI uses a random test-order plugin.\n\nThe CI output for the last six runs of the same commit is in `logs/app.log`. Find the root cause and fix it in the `orderdesk` package. Do not weaken, reorder or delete tests, and do not turn off random ordering."
+}
