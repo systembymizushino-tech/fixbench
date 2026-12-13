@@ -9,10 +9,11 @@ log = get_logger("quotes")
 
 
 class LineCache:
+    _data = {}
+
     def __init__(self, ttl=30.0, clock=time.monotonic):
         self.ttl = ttl
         self.clock = clock
-        self._data = {}
         self.hits = 0
         self.misses = 0
 
@@ -31,13 +32,10 @@ class LineCache:
         self._data.clear()
 
 
-_DEFAULT_CACHE = LineCache()      # shared so every request handler benefits from warm entries
-
-
 class QuoteService:
     def __init__(self, catalog, cache=None):
         self.catalog = catalog
-        self.cache = cache if cache is not None else _DEFAULT_CACHE
+        self.cache = cache if cache is not None else LineCache()
 
     def quote(self, lines):
         """Return {"lines": [(sku, qty, total)], "subtotal": Decimal} without reserving stock."""

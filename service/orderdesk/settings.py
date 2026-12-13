@@ -1,9 +1,5 @@
-"""Runtime settings: defaults, overridden by a JSON file, overridden by environment variables.
-
-    ORDERDESK_CONFIG=/path/to/config.json
-    ORDERDESK_PAYMENTS_URL, ORDERDESK_PAYMENTS_API_KEY,
-    ORDERDESK_PAYMENTS_TIMEOUT, ORDERDESK_PAYMENTS_MAX_RETRIES
-"""
+"""Runtime settings: defaults, overridden by a JSON file (path in ORDERDESK_CONFIG),
+overridden by environment variables named ORDERDESK_PAYMENTS_<FIELD>."""
 import json
 import os
 from dataclasses import dataclass, fields

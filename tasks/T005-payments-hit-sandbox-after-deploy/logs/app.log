@@ -1010,7 +1010,7 @@
 2026-12-01 00:06:07.299 INFO    orderdesk.checkout: checkout complete order_id=90 customer=C-6222 charge_id=ch_live_1090 total=12386.46
 2026-12-01 00:06:07.299 INFO    orderdesk.deploy: deploy v2.14.0 started: config moved to environment variables (12-factor); repo config.json shipped in image
 2026-12-01 00:06:07.299 INFO    orderdesk.deploy: environment: ORDERDESK_CONFIG, ORDERDESK_PAYMENTS_API_KEY, ORDERDESK_PAYMENTS_TIMEOUT, ORDERDESK_PAYMENTS_URL
-2026-12-01 00:06:07.299 INFO    orderdesk.app: payments client ready timeout=2.0s max_retries=3
+2026-12-01 00:06:07.299 INFO    orderdesk.app: payments client ready timeout=3.0s max_retries=3
 2026-12-01 00:06:07.299 INFO    orderdesk.deploy: deploy v2.14.0 finished; smoke test: checkout ok
 2026-12-01 00:06:11.543 DEBUG   orderdesk.app: cart quote lines=1 subtotal=18040.50 cache_hits=385 cache_misses=60
 2026-12-01 00:06:12.004 DEBUG   orderdesk.app: cart quote lines=3 subtotal=39235.50 cache_hits=388 cache_misses=60

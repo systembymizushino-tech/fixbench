@@ -2,7 +2,7 @@
   "id": "T008",
   "title": "Marketing emails keep going out after the campaign was switched off",
   "difficulty": "medium",
-  "fault_type": "feature-flag parser treats an undocumented-as-false value as true (configuration)",
+  "fault_type": "flag evaluated once at startup, so config reloads never apply (configuration)",
   "files_involved": 2,
   "fault_obviousness": "medium",
   "prompt": "Compliance escalation: customers are still receiving the winter-sale marketing email with their receipts, including people who unsubscribed. Marketing ended the campaign yesterday and ops confirm they switched the feature flag off through the environment, and that the config reload succeeded. Some emails also failed to send that day.\n\nLogs are in `logs/app.log`. Find the root cause and fix it in the `orderdesk` package so the flag behaves as documented. Do not remove the feature. Keep the existing tests passing."

@@ -58,5 +58,5 @@ def test_settings_from_file(tmp_path):
 
 
 def test_settings_from_env():
-    s = load_payment_settings(None, env={"ORDERDESK_PAYMENTS_URL": "http://env", "ORDERDESK_PAYMENTS_TIMEOUT": "7"})
-    assert (s.url, s.timeout) == ("http://env", 7.0)
+    s = load_payment_settings(None, env={"ORDERDESK_PAYMENTS_TIMEOUT": "7", "ORDERDESK_PAYMENTS_MAX_RETRIES": "5"})
+    assert (s.timeout, s.max_retries) == (7.0, 5)

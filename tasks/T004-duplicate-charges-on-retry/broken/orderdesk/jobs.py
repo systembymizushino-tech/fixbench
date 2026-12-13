@@ -29,7 +29,8 @@ class PaymentRecoveryJob:
             self.runs[order.order_id] = n
             log.info("recovering payment order_id=%d run=%d total=%s", order.order_id, n, order.total)
             try:
-                charge_id = self.payments.charge(order.total, reference=f"order-{order.order_id}")
+                charge_id = self.payments.charge(order.total, reference=f"order-{order.order_id}",
+                                                 idempotency_key=f"order-{order.order_id}-recovery-{n}")
             except PaymentDeclined:
                 self.orders.cancel_order(order.order_id)
                 failed += 1

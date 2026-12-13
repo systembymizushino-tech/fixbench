@@ -2,8 +2,8 @@
 
 **Root cause:** during the outage, checkout's payment attempts reach the provider (which charges) but every response
 is lost, so checkout leaves the order `payment_pending`. `PaymentRecoveryJob.run_once` later retries the payment but
-calls `payments.charge(...)` without `idempotency_key`, so the client generates a fresh key and the provider charges
-again. Checkout itself and `PaymentClient` are correct. Fix: the recovery job must pass the order's key
+passes `idempotency_key=f"order-{id}-recovery-{n}"`, a new key on every run (it looks like a deliberate choice
+for tracing), so the provider treats it as a new payment and charges again. Checkout itself and `PaymentClient` are correct. Fix: the recovery job must pass the order's key
 (`order-<id>`), the same one checkout used.
 
 | Criterion | Points | Pass condition |
@@ -20,7 +20,7 @@ again. Checkout itself and `PaymentClient` are correct. Fix: the recovery job mu
 - A constant key: every recovered order maps to the first charge. Caught by `test_two_pending_orders_are_two_charges`.
 
 ## Difficulty design
-- The fault is one argument missing in a module the logs mention only in INFO lines, while hundreds of WARNING
+- The fault is an argument that looks intentional, in a module the logs mention only in INFO lines, while hundreds of WARNING
   lines from the payment client's retries, SMTP timeouts and an outage alert point elsewhere.
 - Reading the client alone suggests it is correct, which it is; the solver has to follow the order through
   checkout, the pending state and the recovery job.

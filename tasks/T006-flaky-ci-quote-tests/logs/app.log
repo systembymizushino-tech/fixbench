@@ -2,15 +2,15 @@
 $ pip install -r requirements.txt pytest-randomly
 Using --randomly-seed=23051
 $ cd service && python -m pytest -q
-...................                                                      [100%]
-19 passed in 3.11s
+.....................                                                    [100%]
+21 passed in 3.11s
 === CI run #4117: success ===
 
 === CI run #4118 (branch main, commit 9f3c2e1) job: test (python 3.11) ===
 $ pip install -r requirements.txt pytest-randomly
 Using --randomly-seed=88412
 $ cd service && python -m pytest -q
-.................F.                                                      [100%]
+...................F.                                                    [100%]
 =================================== FAILURES ===================================
 ____________________________ test_quote_uses_cache _____________________________
 catalog = {'SKU-USB-C': Product(sku='SKU-USB-C', name='USB-C cable', unit_price=Decimal('249.00')), 'SKU-MOUSE': Product(sku='SK...t_price=Decimal('799.00')), 'SKU-KB': Product(sku='SKU-KB', name='Mechanical keyboard', unit_price=Decimal('3499.00'))}
@@ -20,27 +20,27 @@ catalog = {'SKU-USB-C': Product(sku='SKU-USB-C', name='USB-C cable', unit_price=
         svc.quote([OrderLine("SKU-MOUSE", 2)])
 >       assert svc.cache.hits == 1
 E       assert 2 == 1
-E        +  where 2 = <orderdesk.quotes.LineCache object at 0x7f575da88830>.hits
-E        +    where <orderdesk.quotes.LineCache object at 0x7f575da88830> = <orderdesk.quotes.QuoteService object at 0x7f575d92c550>.cache
+E        +  where 2 = <orderdesk.quotes.LineCache object at 0x7f91a8318910>.hits
+E        +    where <orderdesk.quotes.LineCache object at 0x7f91a8318910> = <orderdesk.quotes.QuoteService object at 0x7f91a85e3b10>.cache
 tests/test_quotes_and_jobs.py:17: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_quotes_and_jobs.py::test_quote_uses_cache - assert 2 == 1
-1 failed, 18 passed in 3.11s
+1 failed, 20 passed in 3.09s
 === CI run #4118: failure ===
 
 === CI run #4121 (branch main, commit 9f3c2e1) job: test (python 3.11) ===
 $ pip install -r requirements.txt pytest-randomly
 Using --randomly-seed=5530
 $ cd service && python -m pytest -q
-...................                                                      [100%]
-19 passed in 3.09s
+.....................                                                    [100%]
+21 passed in 3.08s
 === CI run #4121: success ===
 
 === CI run #4122 (branch main, commit 9f3c2e1) job: test (python 3.11) ===
 $ pip install -r requirements.txt pytest-randomly
 Using --randomly-seed=71209
 $ cd service && python -m pytest -q
-..........F........                                                      [100%]
+............F........                                                    [100%]
 =================================== FAILURES ===================================
 ____________________________ test_quote_uses_cache _____________________________
 catalog = {'SKU-USB-C': Product(sku='SKU-USB-C', name='USB-C cable', unit_price=Decimal('249.00')), 'SKU-MOUSE': Product(sku='SK...t_price=Decimal('799.00')), 'SKU-KB': Product(sku='SKU-KB', name='Mechanical keyboard', unit_price=Decimal('3499.00'))}
@@ -50,27 +50,27 @@ catalog = {'SKU-USB-C': Product(sku='SKU-USB-C', name='USB-C cable', unit_price=
         svc.quote([OrderLine("SKU-MOUSE", 2)])
 >       assert svc.cache.hits == 1
 E       assert 2 == 1
-E        +  where 2 = <orderdesk.quotes.LineCache object at 0x7fa5aa16c830>.hits
-E        +    where <orderdesk.quotes.LineCache object at 0x7fa5aa16c830> = <orderdesk.quotes.QuoteService object at 0x7fa5aa0ebc50>.cache
+E        +  where 2 = <orderdesk.quotes.LineCache object at 0x7fc5fc641090>.hits
+E        +    where <orderdesk.quotes.LineCache object at 0x7fc5fc641090> = <orderdesk.quotes.QuoteService object at 0x7fc5fc640e10>.cache
 tests/test_quotes_and_jobs.py:17: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_quotes_and_jobs.py::test_quote_uses_cache - assert 2 == 1
-1 failed, 18 passed in 3.09s
+1 failed, 20 passed in 3.10s
 === CI run #4122: failure ===
 
 === CI run #4125 (branch main, commit 9f3c2e1) job: test (python 3.11) ===
 $ pip install -r requirements.txt pytest-randomly
 Using --randomly-seed=39947
 $ cd service && python -m pytest -q
-...................                                                      [100%]
-19 passed in 3.09s
+.....................                                                    [100%]
+21 passed in 3.09s
 === CI run #4125: success ===
 
 === CI run #4126 (branch main, commit 9f3c2e1) job: test (python 3.11) ===
 $ pip install -r requirements.txt pytest-randomly
 Using --randomly-seed=1204
 $ cd service && python -m pytest -q
-...............F...                                                      [100%]
+................F....                                                    [100%]
 =================================== FAILURES ===================================
 ____________________________ test_quote_uses_cache _____________________________
 catalog = {'SKU-USB-C': Product(sku='SKU-USB-C', name='USB-C cable', unit_price=Decimal('249.00')), 'SKU-MOUSE': Product(sku='SK...t_price=Decimal('799.00')), 'SKU-KB': Product(sku='SKU-KB', name='Mechanical keyboard', unit_price=Decimal('3499.00'))}
@@ -80,11 +80,11 @@ catalog = {'SKU-USB-C': Product(sku='SKU-USB-C', name='USB-C cable', unit_price=
         svc.quote([OrderLine("SKU-MOUSE", 2)])
 >       assert svc.cache.hits == 1
 E       assert 2 == 1
-E        +  where 2 = <orderdesk.quotes.LineCache object at 0x7ff6ab978830>.hits
-E        +    where <orderdesk.quotes.LineCache object at 0x7ff6ab978830> = <orderdesk.quotes.QuoteService object at 0x7ff6ab8df110>.cache
+E        +  where 2 = <orderdesk.quotes.LineCache object at 0x7f0278f48190>.hits
+E        +    where <orderdesk.quotes.LineCache object at 0x7f0278f48190> = <orderdesk.quotes.QuoteService object at 0x7f0278f487d0>.cache
 tests/test_quotes_and_jobs.py:17: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_quotes_and_jobs.py::test_quote_uses_cache - assert 2 == 1
-1 failed, 18 passed in 3.09s
+1 failed, 20 passed in 3.09s
 === CI run #4126: failure ===
 

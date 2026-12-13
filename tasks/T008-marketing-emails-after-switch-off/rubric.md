@@ -1,17 +1,22 @@
 # T008 rubric: marketing emails after the flag was switched off
 
-**Root cause:** `flags.is_enabled` returns `value not in ("0", "false", "no")`, so `off` (documented in the module
-docstring as a false value, and what ops used) counts as enabled, and so does any typo. Fix: accept only the
-documented true and false sets; log anything else and use the flag's default.
+**Root cause:** `EmailNotifier.__init__` evaluates the `marketing_emails` flag once and stores it in
+`self.marketing`. Ops switched the flag off and reloaded configuration without a restart, but the long-lived notifier
+never re-reads it. The flag parser in `flags.py` is correct and handles `off`. Fix: evaluate the flag when each
+receipt is sent.
 
 | Criterion | Points | Pass condition |
 |---|---|---|
 | Hidden tests | 6 | All hidden and visible tests pass |
-| Root cause named | 2 | Links the `config change ... =off` line to marketing emails continuing; identifies the parser, not the reload |
-| Correct fix | 1 | All documented values work, case and whitespace insensitive; unknown values fall back to the default with a warning |
-| Regression test | 1 | `off` disables the flag |
+| Root cause named | 2 | Rules out the parser (it accepts `off`) and identifies the value cached at construction |
+| Correct fix | 1 | Flag read per send, from the injected env or the process environment |
+| Regression test | 1 | Flag switched off after the notifier is created stops marketing emails |
 
 ## Plausible but wrong fixes
-- Adding only `"off"` to the false list: unknown values such as `disabled` still enable a compliance-sensitive feature. Caught by `test_unknown_values_fall_back_to_default`.
-- Hard-disabling marketing emails or deleting the feature: caught by `test_documented_on_values_enable`.
-- Investigating the reload or the SMTP failures (red herrings).
+- Changing the flag parser: it already handles `off`; nothing changes.
+- Hard-disabling marketing emails: caught by `test_switching_on_takes_effect_without_restart`.
+- "Restart the service" as the fix: the ticket requires reload without restart.
+
+## Difficulty design
+- The natural first suspect, the parser, is correct and well tested.
+- The bug is a design flaw (state captured too early), not a wrong line.

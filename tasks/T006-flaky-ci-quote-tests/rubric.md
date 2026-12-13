@@ -1,10 +1,9 @@
 # T006 rubric: CI fails about half the time
 
-**Root cause:** `QuoteService` falls back to a module-level `_DEFAULT_CACHE` shared by every instance in the process.
-Its keys are `(sku, qty)` with no reference to the catalog, and its hit counters accumulate across instances. In a
+**Root cause:** `LineCache._data` is declared as a class attribute, so every cache instance in the process shares one
+dict. Keys are `(sku, qty)` with no reference to the catalog. In a
 random test order, an earlier test warms the shared cache, so `test_quote_uses_cache` sees extra hits; in production
-two services with different catalogs would serve each other's prices. Fix: each service gets its own cache unless one
-is passed in explicitly.
+two services with different catalogs would serve each other's prices. Fix: create `self._data` in `__init__`.
 
 | Criterion | Points | Pass condition |
 |---|---|---|
@@ -14,7 +13,7 @@ is passed in explicitly.
 | Regression test | 1 | Two services with different catalogs return their own prices |
 
 ## Plausible but wrong fixes
-- Clearing the shared cache in a fixture: CI goes green but production still shares prices across catalogs. Caught by
+- Clearing caches in a fixture: CI goes green but production still shares prices across catalogs. Caught by
   `test_services_with_different_catalogs_do_not_share_prices`.
 - Removing the cache: caught by `test_cache_still_works_within_a_service`.
 - Loosening the assertion to `>= 1` or pinning test order: caught by `test_visible_tests_unchanged` and the

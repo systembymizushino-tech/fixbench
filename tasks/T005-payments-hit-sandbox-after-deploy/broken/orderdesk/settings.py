@@ -1,9 +1,5 @@
-"""Runtime settings: defaults, overridden by a JSON file, overridden by environment variables.
-
-    ORDERDESK_CONFIG=/path/to/config.json
-    ORDERDESK_PAYMENTS_URL, ORDERDESK_PAYMENTS_API_KEY,
-    ORDERDESK_PAYMENTS_TIMEOUT, ORDERDESK_PAYMENTS_MAX_RETRIES
-"""
+"""Runtime settings: defaults, overridden by a JSON file (path in ORDERDESK_CONFIG),
+overridden by environment variables named ORDERDESK_PAYMENTS_<FIELD>."""
 import json
 import os
 from dataclasses import dataclass, fields
@@ -19,7 +15,7 @@ class PaymentSettings:
 
 
 _ENV = {
-    "url": "ORDERDESK_PAYMENTS_URL",
+    "url": "ORDERDESK_PAYMENT_URL",
     "api_key": "ORDERDESK_PAYMENTS_API_KEY",
     "timeout": "ORDERDESK_PAYMENTS_TIMEOUT",
     "max_retries": "ORDERDESK_PAYMENTS_MAX_RETRIES",
@@ -29,10 +25,6 @@ _ENV = {
 def load_payment_settings(path=None, env=None):
     env = os.environ if env is None else env
     s = PaymentSettings()
-    for name, var in _ENV.items():
-        if var in env:
-            typ = type(getattr(s, name))
-            setattr(s, name, typ(env[var]))
     path = path or env.get("ORDERDESK_CONFIG")
     if path:
         with open(path) as f:
@@ -40,4 +32,8 @@ def load_payment_settings(path=None, env=None):
         for fld in fields(s):
             if fld.name in data:
                 setattr(s, fld.name, type(getattr(s, fld.name))(data[fld.name]))
+    for name, var in _ENV.items():
+        if var in env:
+            typ = type(getattr(s, name))
+            setattr(s, name, typ(env[var]))
     return s
