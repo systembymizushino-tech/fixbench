@@ -17,7 +17,7 @@ python -m harness score T001 --workspace work/T001
 | T001 | 2026-12-13 | 5-10 min | 0 | The bulk-discount condition used `>` instead of `>=`, so orders of exactly 10 units were excluded although the policy says "10 or more". | 5/5 hidden, 23/23 visible: resolved | Fix: `qty > config.BULK_THRESHOLD` to `>=`. No regression test added. |
 | T002 | | | | | | |
 | T003 | | | | | | |
-| T004 | | | | | | |
+| T004 | 2026-12-13 | 10 min | 0 | The recovery job built a new idempotency key for every retry by appending the run number, so the provider treated each retry as a new payment and charged again. | 6/6 hidden, 23/23 visible: resolved | Fix: the recovery job uses the same order-specific key (`order-{id}`) on every retry. No regression test added. |
 | T005 | | | | | | |
 | T006 | | | | | | |
 | T007 | | | | | | |
