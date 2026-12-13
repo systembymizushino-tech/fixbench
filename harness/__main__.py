@@ -142,6 +142,7 @@ def main():
     g = sub.add_parser("gen-logs"); g.add_argument("tasks", nargs="*")
     c = sub.add_parser("calibrate"); c.add_argument("tasks", nargs="*")
     c.add_argument("--attempts", type=int, default=3)
+    c.add_argument("--only-new", action="store_true", help="skip task versions that already have enough attempts")
     sub.add_parser("calibration-report")
     a = ap.parse_args()
 
@@ -175,7 +176,15 @@ def main():
     elif a.cmd == "calibrate":
         from . import calibrate
         temps = [0.2, 0.7, 1.0]
+        done = {}
+        if calibrate.RESULTS.exists():
+            for line in calibrate.RESULTS.read_text(encoding="utf-8").splitlines():
+                r = json.loads(line)
+                done[(r["task"], r.get("version"))] = done.get((r["task"], r.get("version")), 0) + 1
         for t in a.tasks or all_task_ids():
+            if a.only_new and done.get((t, calibrate.task_version(find_task(t))), 0) >= a.attempts:
+                print(f"{t}: current version already calibrated, skipping")
+                continue
             for i in range(a.attempts):
                 r = calibrate.attempt(find_task(t), temps[i % len(temps)], build_workspace, score)
                 print(f"{r['task']} attempt {i + 1} ({r['model']}, t={r['temperature']}): "

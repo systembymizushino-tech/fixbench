@@ -5,6 +5,7 @@ changed files, and the hidden tests decide. Results append to calibration/result
 
 Needs GEMINI_API_KEY (env or a .env file in the repo root). GEMINI_MODEL picks the model.
 """
+import hashlib
 import json
 import os
 import shutil
@@ -105,6 +106,16 @@ def _repo_files(ws):
     return {str(p.relative_to(ws)).replace("\\", "/"): p.read_text(encoding="utf-8") for p in paths}
 
 
+def task_version(task_dir):
+    """Short hash of what defines a task (fault, hidden tests, prompt, logs): changes when the task is redesigned."""
+    h = hashlib.sha256()
+    for p in sorted(task_dir.rglob("*")):
+        if p.is_file() and "__pycache__" not in p.parts and p.name != "rubric.md":
+            h.update(str(p.relative_to(task_dir)).encode())
+            h.update(p.read_bytes())
+    return h.hexdigest()[:8]
+
+
 def attempt(task_dir, temperature, build_workspace, score):
     key, model = _env()
     with tempfile.TemporaryDirectory() as tmp:
@@ -125,7 +136,12 @@ def attempt(task_dir, temperature, build_workspace, score):
             (ws / p).write_text(changed[p], encoding="utf-8")
         result = score(task_dir, ws) if applied else {"resolved": False, "hidden_passed": 0,
                                                      "hidden_total": None}
-    rec = {"task": json.loads((task_dir / "task.json").read_text())["id"], "model": model,
+    task_id = json.loads((task_dir / "task.json").read_text())["id"]
+    version = task_version(task_dir)
+    saved = ROOT / "calibration" / "attempts" / f"{task_id}-{version}-{datetime.now(timezone.utc):%Y%m%dT%H%M%S}-t{temperature}.json"
+    saved.parent.mkdir(parents=True, exist_ok=True)
+    saved.write_text(raw, encoding="utf-8")
+    rec = {"task": task_id, "version": version, "model": model, "response": saved.name,
            "temperature": temperature, "files_changed": applied, "resolved": result["resolved"],
            "hidden_passed": result["hidden_passed"], "hidden_total": result["hidden_total"],
            "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
@@ -139,10 +155,13 @@ def report():
     if not RESULTS.exists():
         return "no calibration results yet"
     rows = [json.loads(l) for l in RESULTS.read_text(encoding="utf-8").splitlines() if l.strip()]
-    by = {}
+    by, latest = {}, {}
     for r in rows:
-        by.setdefault((r["task"], r["model"]), []).append(r["resolved"])
-    out = ["| Task | Model | Attempts | Solved | Pass rate |", "|---|---|---|---|---|"]
-    for (t, m), v in sorted(by.items()):
-        out.append(f"| {t} | {m} | {len(v)} | {sum(v)} | {sum(v) / len(v):.0%} |")
+        v = r.get("version", "v1")
+        by.setdefault((r["task"], v, r["model"]), []).append(r["resolved"])
+        latest[r["task"]] = v
+    out = ["| Task | Version | Model | Attempts | Solved | Pass rate |", "|---|---|---|---|---|---|"]
+    for (t, v, m), res in sorted(by.items(), key=lambda kv: (kv[0][0], kv[0][1] != latest[kv[0][0]])):
+        mark = "" if v == latest[t] else " (old)"
+        out.append(f"| {t} | {v}{mark} | {m} | {len(res)} | {sum(res)} | {sum(res) / len(res):.0%} |")
     return "\n".join(out)
