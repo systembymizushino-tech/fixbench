@@ -9,10 +9,15 @@ returning the action, to simulate an outage window):
     "402"              decline
     "drop"             process the charge, then close the connection without a response
                        (what a client sees when a load balancer resets a slow request)
+
+List API, as documented by the provider:
+    GET /v1/charges?limit=<1..100>&starting_after=<charge id>
+    -> {"data": [...], "has_more": bool}, oldest first. Unknown parameters are ignored.
 """
 import itertools
 import json
 import threading
+import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 
@@ -29,6 +34,24 @@ class FakeProvider:
         class Handler(BaseHTTPRequestHandler):
             def log_message(self, *a):
                 pass
+
+            def do_GET(self):
+                url = urllib.parse.urlparse(self.path)
+                q = dict(urllib.parse.parse_qsl(url.query))
+                with provider._lock:
+                    items = list(provider.charges.values())
+                limit = max(1, min(100, int(q.get("limit", 10))))
+                start = 0
+                if "starting_after" in q:
+                    ids = [c["id"] for c in items]
+                    start = ids.index(q["starting_after"]) + 1 if q["starting_after"] in ids else len(items)
+                page = items[start:start + limit]
+                data = json.dumps({"data": page, "has_more": start + limit < len(items)}).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
 
             def do_POST(self):
                 body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))

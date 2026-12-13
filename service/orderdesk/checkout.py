@@ -10,10 +10,11 @@ log = get_logger("checkout")
 
 
 class CheckoutService:
-    def __init__(self, orders, payments, notifier=None):
+    def __init__(self, orders, payments, notifier=None, metrics=None):
         self.orders = orders
         self.payments = payments
         self.notifier = notifier
+        self.metrics = metrics            # optional RollingRate of payment failures
 
     def checkout(self, customer, lines, coupon=None):
         order = self.orders.place_order(customer, lines, coupon)
@@ -25,12 +26,16 @@ class CheckoutService:
             log.warning("checkout failed order_id=%d customer=%s reason=declined", order.order_id, customer)
             raise
         except PaymentUnavailable:
+            if self.metrics:
+                self.metrics.record(failed=True)
             order.status = "payment_pending"
             self.orders.store.save(order)
             log.warning("checkout payment pending order_id=%d customer=%s", order.order_id, customer)
             if self.notifier:
                 self.notifier.payment_delayed(customer, order)
             return order, None
+        if self.metrics:
+            self.metrics.record(failed=False)
         order.status = "paid"
         self.orders.store.save(order)
         log.info("checkout complete order_id=%d customer=%s charge_id=%s total=%s",

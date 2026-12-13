@@ -65,3 +65,29 @@ def test_webhook_signature_roundtrip(tmp_path):
     body = json.dumps({"id": "evt_1", "type": "charge.dispute", "data": {}}).encode()
     assert h.handle(body, {"Provider-Timestamp": "1000", "Provider-Signature": sign("whsec", "1000", body)}) == 200
     assert h.handle(body, {"Provider-Timestamp": "1000", "Provider-Signature": "0" * 64}) == 401
+
+
+def test_alert_fires_when_rate_high():
+    from orderdesk.metrics import RollingRate, AlertRule
+    now = [1000.0]
+    m = RollingRate(60, clock=lambda: now[0])
+    paged = []
+    rule = AlertRule("payments_error_rate", m, 0.2, min_events=5, pager=paged.append)
+    for i in range(10):
+        now[0] += 1
+        m.record(failed=i % 2 == 0)
+    rule.evaluate()
+    assert rule.firing and len(paged) == 1
+
+
+def test_reconcile_small_store(service):
+    from orderdesk.reconcile import reconcile
+    from orderdesk.settings import PaymentSettings
+    from orderdesk.payments import PaymentClient
+    from orderdesk.checkout import CheckoutService
+    with FakeProvider() as p:
+        s = PaymentSettings(url=p.url, timeout=1.0, max_retries=0, backoff=0.0)
+        co = CheckoutService(service, PaymentClient(s, sleep=lambda _: None))
+        for i in range(3):
+            co.checkout(f"C-{i}", [OrderLine("SKU-MOUSE", 1)])
+        assert reconcile(service.store, s) == ([], [])

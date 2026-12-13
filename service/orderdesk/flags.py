@@ -19,7 +19,10 @@ DEFAULTS = {
 
 def is_enabled(name, env=None):
     env = os.environ if env is None else env
-    raw = env.get(f"ORDERDESK_FLAG_{name.upper()}")
+    return _parse(name, env.get(f"ORDERDESK_FLAG_{name.upper()}"))
+
+
+def _parse(name, raw):
     if raw is None:
         return DEFAULTS.get(name, False)
     value = raw.strip().lower()
