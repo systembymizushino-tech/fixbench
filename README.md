@@ -6,7 +6,8 @@ recovery job, provider webhooks and feature flags) with an injected fault, the s
 from when it failed, and a short support ticket. The solver must find the root
 cause and write a fix. **Hidden tests** decide whether the fix is correct, so a fix that only looks right is
 not counted.
-
+Built with an AI coding assistant
+****
 ## Tasks
 
 | ID | Tier | Model pass rate | Fault type | Log lines |
